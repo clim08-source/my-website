@@ -297,6 +297,30 @@ function ProjectLinks({ links }: { links: Project["links"] }) {
   );
 }
 
+/** Row of logo tiles for the tools a project used. */
+function TechIcons({ tech, label }: { tech: Project["tech"]; label: string }) {
+  return (
+    <ul aria-label={label} className="flex flex-wrap gap-2.5">
+      {tech.map((t) => (
+        <li
+          key={t.name}
+          title={t.name}
+          className="flex size-11 items-center justify-center rounded-[24%] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.08),0_3px_8px_rgba(0,0,0,0.08)] ring-1 ring-black/5"
+        >
+          <Image
+            src={t.icon}
+            alt={t.name}
+            width={26}
+            height={26}
+            className="size-[26px] object-contain"
+            unoptimized
+          />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function ProjectDetails({ project: p }: { project: GalleryProject }) {
   if (p.caseStudy) return <CaseStudyDetails project={p} cs={p.caseStudy} />;
 
@@ -307,24 +331,7 @@ function ProjectDetails({ project: p }: { project: GalleryProject }) {
       <DemoVideo project={p} className="mt-6 md:mt-8" />
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-4 md:mt-8">
-        <ul aria-label="Built with" className="flex flex-wrap gap-2.5">
-          {p.tech.map((t) => (
-            <li
-              key={t.name}
-              title={t.name}
-              className="flex size-11 items-center justify-center rounded-[24%] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.08),0_3px_8px_rgba(0,0,0,0.08)] ring-1 ring-black/5"
-            >
-              <Image
-                src={t.icon}
-                alt={t.name}
-                width={26}
-                height={26}
-                className="size-[26px] object-contain"
-                unoptimized
-              />
-            </li>
-          ))}
-        </ul>
+        <TechIcons tech={p.tech} label="Built with" />
         <ProjectLinks links={p.links} />
       </div>
 
@@ -367,7 +374,7 @@ function SectionHeading({ id, children }: { id: string; children: string }) {
 
 /**
  * Popup for a deck-led case study: a short write-up, the slides stacked one
- * per row, then the demo video.
+ * per row, behind-the-scenes notes, then the demo video.
  */
 function CaseStudyDetails({
   project: p,
@@ -386,36 +393,31 @@ function CaseStudyDetails({
         <h3 id={id("glance")} className="sr-only">
           At a glance
         </h3>
-        <dl className="grid gap-x-8 gap-y-3 rounded-[10px] bg-white/60 p-5 text-[15px] leading-snug ring-1 ring-black/5 sm:grid-cols-2 md:p-6 lg:grid-cols-3">
-          {cs.glance.map((row) => (
-            <div key={row.label}>
-              <dt className="text-[13px] tracking-wide text-black/60 uppercase">
-                {row.label}
-              </dt>
-              <dd className="mt-0.5">{row.value}</dd>
-            </div>
-          ))}
-          <div>
-            <dt className="text-[13px] tracking-wide text-black/60 uppercase">
-              Links
-            </dt>
-            <dd className="mt-1.5">
-              <ProjectLinks links={p.links} />
-            </dd>
+        <div className="rounded-[10px] bg-white/60 p-5 ring-1 ring-black/5 md:p-6">
+          <dl className="grid gap-x-8 gap-y-3 text-[15px] leading-snug sm:grid-cols-2 lg:grid-cols-3">
+            {cs.glance.map((row) => (
+              <div key={row.label}>
+                <dt className="text-[13px] tracking-wide text-black/60 uppercase">
+                  {row.label}
+                </dt>
+                <dd className="mt-0.5">{row.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-black/10 pt-5">
+            <TechIcons tech={p.tech} label="Designed with" />
+            <ProjectLinks links={p.links} />
           </div>
-        </dl>
+        </div>
       </section>
 
-      <div className="mt-8 grid max-w-[75ch] gap-8 text-[17px] leading-relaxed md:mt-10">
-        <section aria-labelledby={id("contribution")}>
-          <SectionHeading id={id("contribution")}>My contribution</SectionHeading>
-          <p className="mt-2">{cs.contribution}</p>
-        </section>
-        <section aria-labelledby={id("behind")}>
-          <SectionHeading id={id("behind")}>Behind the scenes</SectionHeading>
-          <p className="mt-2">{cs.behindTheScenes}</p>
-        </section>
-      </div>
+      <section
+        aria-labelledby={id("contribution")}
+        className="mt-8 max-w-[75ch] text-[17px] leading-relaxed md:mt-10"
+      >
+        <SectionHeading id={id("contribution")}>My contribution</SectionHeading>
+        <p className="mt-2">{cs.contribution}</p>
+      </section>
 
       {/* 2. The deck */}
       <section aria-labelledby={id("deck")} className="mt-10 md:mt-14">
@@ -444,6 +446,14 @@ function CaseStudyDetails({
             Download the deck (PDF) →
           </a>
         </p>
+      </section>
+
+      <section
+        aria-labelledby={id("behind")}
+        className="mt-10 max-w-[75ch] text-[17px] leading-relaxed md:mt-14"
+      >
+        <SectionHeading id={id("behind")}>Behind the scenes</SectionHeading>
+        <p className="mt-2">{cs.behindTheScenes}</p>
       </section>
 
       {/* 3. Demo video */}

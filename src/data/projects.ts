@@ -56,37 +56,29 @@ export const PROJECTS: Project[] = [
     title: "Boxtalgia",
     summary: "Personalized nostalgia kits for people far from home.",
     description: [],
-    image: "/projects/boxtalgia-slide-01.jpg",
-    alt: "Boxtalgia case study cover: “Bring home here.”",
+    image: "/projects/boxtalgia.png",
+    alt: "Boxtalgia home page: “Nostalgia in a box” drawn on the side of a box, with a Begin button",
     video: "/projects/boxtalgia.mp4",
     award: {
       title: "3rd",
       event: "Rekindle",
-      label: "3rd of 30 · Rekindle Designathon 2026",
+      label: "CASE STUDY · Rekindle Designathon 2026",
     },
     caseStudy: {
       glance: [
         { label: "Role", value: "Product Designer" },
         {
-          label: "Timeline",
-          value:
-            "1 day, November 2026 (Rekindle, the Fall 2026 Designathon by UW/UX and UW Blueprint)",
-        },
-        { label: "Tools", value: "Figma" },
-        {
           label: "Built by teammates with",
           value: "Next.js, Three.js, and the Gemini API",
         },
-        { label: "Outcome", value: "3rd place out of 30 teams" },
         {
           label: "Team",
           value:
             "Caitlin Lim (product design), Kaitlyn Chan, Valavan Marakathalingasivam and Umayeer Ahsan",
         },
       ],
-      // TODO(Caitlin): replace with your own paragraph.
       contribution:
-        "[TODO: Write your contribution here, e.g. “I led research synthesis, the user flow, wireframes and the visual design in Figma.”]",
+        "I led the design research, and it went deep. In discovery, I ran observations with the AEIOU framework (activities, environments, interactions, objects and users) and pulled them into shared themes. To define the problem, I turned those themes into problem statements and proto-personas, including Amina. To ideate, I storyboarded the journey of ordering a box, which we cut down to the prototype’s three user tasks.",
       behindTheScenes:
         "We had about eight hours, from the prompt reveal to submission. We pitched in four minutes with no Q&A, presented first in a room of ten teams, and advanced to the finals as one of five teams out of thirty. The prototype is live, and its AI researches each person’s hometown in real time, which is why the demo includes a short loading pause.",
       slideWidth: 1920,
