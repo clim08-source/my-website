@@ -10,7 +10,31 @@ export type Project = {
   alt: string;
   /** "contain" shows the whole image (charts); the default crops to fill. */
   fit?: "contain";
-  award?: { title: string; event: string };
+  /** Shows an "In progress" banner across the frame's top-right corner. */
+  inProgress?: boolean;
+  /**
+   * title/event are engraved on the medal; label, if given, replaces
+   * "title — event" in the line under the popup's heading.
+   */
+  award?: { title: string; event: string; label?: string };
+  /**
+   * A case study told mostly through a slide deck. When set, the popup shows
+   * the write-up, then the slides, then the demo video, instead of the usual
+   * video-first layout.
+   */
+  caseStudy?: {
+    /** "At a glance" rows. */
+    glance: { label: string; value: string }[];
+    contribution: string;
+    behindTheScenes: string;
+    /** Slide images (all the same size), one per slide, in order. */
+    slides: { src: string; alt: string }[];
+    slideWidth: number;
+    slideHeight: number;
+    /** The deck as a PDF, as a path under /public. */
+    deckPdf: string;
+    videoCaption: string;
+  };
   /** Extra charts or screenshots shown under the write-up in the popup. */
   figures?: { src: string; alt: string; width: number; height: number }[];
   /**
@@ -28,6 +52,107 @@ export type Project = {
  */
 export const PROJECTS: Project[] = [
   {
+    slug: "boxtalgia",
+    title: "Boxtalgia",
+    summary: "Personalized nostalgia kits for people far from home.",
+    description: [],
+    image: "/projects/boxtalgia-slide-01.jpg",
+    alt: "Boxtalgia case study cover: “Bring home here.”",
+    video: "/projects/boxtalgia.mp4",
+    award: {
+      title: "3rd",
+      event: "Rekindle",
+      label: "3rd of 30 · Rekindle Designathon 2026",
+    },
+    caseStudy: {
+      glance: [
+        { label: "Role", value: "Product Designer" },
+        {
+          label: "Timeline",
+          value:
+            "1 day, November 2026 (Rekindle, the Fall 2026 Designathon by UW/UX and UW Blueprint)",
+        },
+        { label: "Tools", value: "Figma" },
+        {
+          label: "Built by teammates with",
+          value: "Next.js, Three.js, and the Gemini API",
+        },
+        { label: "Outcome", value: "3rd place out of 30 teams" },
+        {
+          label: "Team",
+          value:
+            "Caitlin Lim (product design), Kaitlyn Chan, Valavan Marakathalingasivam and Umayeer Ahsan",
+        },
+      ],
+      // TODO(Caitlin): replace with your own paragraph.
+      contribution:
+        "[TODO: Write your contribution here, e.g. “I led research synthesis, the user flow, wireframes and the visual design in Figma.”]",
+      behindTheScenes:
+        "We had about eight hours, from the prompt reveal to submission. We pitched in four minutes with no Q&A, presented first in a room of ten teams, and advanced to the finals as one of five teams out of thirty. The prototype is live, and its AI researches each person’s hometown in real time, which is why the demo includes a short loading pause.",
+      slideWidth: 1920,
+      slideHeight: 1080,
+      slides: [
+        {
+          src: "/projects/boxtalgia-slide-01.jpg",
+          alt: "Slide 1, cover: “Bring home here. Boxtalgia.” Personalized nostalgia kits for the homesick. 3rd place of 30 teams, 1-day designathon, Rekindle 2026. Team: Caitlin Lim, Kaitlyn Chan, Valavan Marakathalingasivam, Umayeer Ahsan.",
+        },
+        {
+          src: "/projects/boxtalgia-slide-02.jpg",
+          alt: "Slide 2, The Challenge: a child leaning on a rainy train window. Prompt: how might we use design and technology to help people preserve, revisit, or share the moments, places, and rituals that shaped them? We focused on people far from home: about two in three international students feel homesick at least sometimes, and recent immigrants report more loneliness than people born in Canada.",
+        },
+        {
+          src: "/projects/boxtalgia-slide-03.jpg",
+          alt: "Slide 3, Meet Amina: an illustrated persona, a composite built from newcomer interviews in the press — 34, moved from Syria to Toronto, lives alone. Quotes we heard: “How badly I would miss my mother’s dishes,” “When I think about Syria, I don’t think about possessions, but of specific feelings and the memories attached to them,” and “That one familiar thing made me feel much less homesick.” Pain points: homesickness arrives unpredictably, she longs to remember what home is like, and feels unconnected from her family.",
+        },
+        {
+          src: "/projects/boxtalgia-slide-04.jpg",
+          alt: "Slide 4, Research to Insights. What we learned, and what it changed: smell beats sight at triggering memory, so every box ships a scented candle; food from home is one of the strongest triggers, so a family-style recipe and spices; identity travels with possessions, so real objects like stamps from home; remembering past resilience helps people cope, so each item tells its story. Beside it, handwritten AEIOU observation charts that feed into shared themes such as sense anchors, loneliness and social connection, and identity.",
+        },
+        {
+          src: "/projects/boxtalgia-slide-05.jpg",
+          alt: "Slide 5, From Sketch to Flow: a six-panel hand-drawn storyboard of ordering the box, from feeling homesick to checking out. We cut the journey down to three user tasks: 1. Tell us about home — five questions about your hometown, the foods and places you miss, and one memory, answered in any language, typed or spoken. 2. Unbox and understand — items reveal one at a time, each explaining why it was chosen. 3. Order, gift, or send something back home.",
+        },
+        {
+          src: "/projects/boxtalgia-slide-06.jpg",
+          alt: "Slide 6, Wireframes in Figma: four greyscale desktop wireframes — a home page headed “Every scent, song and place still remembers you,” a how-it-works page “Two homes. One story.”, a newcomers page “For everyone who carried home with them,” and a returning-user page “Welcome back, [First name].”",
+        },
+        {
+          src: "/projects/boxtalgia-slide-07.jpg",
+          alt: "Slide 7, Exploring the Film Reel: design explorations of the how-it-works section as a strip of film, with frames numbered 00 to 04 — Two homes, Tell us about home, We bring home back to you, Find home here, and Pass it on.",
+        },
+        {
+          src: "/projects/boxtalgia-slide-08.jpg",
+          alt: "Slide 8, The Prototype: four screens of the final design — the home page hero, the film-reel how-it-works section, an open 3D cardboard box reading “Welcome home” surrounded by a recipe card, spices, stamps and a candle, and a checkout page for “A box from Toronto, Canada” listing the items inside.",
+        },
+        {
+          src: "/projects/boxtalgia-slide-09.jpg",
+          alt: "Slide 9, Design from Memory: the open Boxtalgia box with stamps, framed by four principles. Engagement: the site moves like memory, with photos scrolling by and items unboxing one at a time. Visual design: a clean white canvas and vintage film keep the focus on the memory. Accessibility: voice answers, a home-language picker including right-to-left scripts, a reduced-motion toggle, keyboard navigation and high-contrast text. Intelligence: the AI doesn’t invent your memory, it researches the restaurants and places you mention and finds real stamps from your home.",
+        },
+        {
+          src: "/projects/boxtalgia-slide-10.jpg",
+          alt: "Slide 10, What’s Next: an illustration of a smiling person hugging a gift box. Reach: pilot with settlement agencies and university international-student offices. Test: price per box, food customs rules, and privacy of people’s memories. Learned: we leaned on secondary research and our own lived experience; next time we’d interview real newcomers early and test the survey with them.",
+        },
+        {
+          src: "/projects/boxtalgia-slide-11.jpg",
+          alt: "Slide 11, 3rd of 30: third place out of 30 teams at Rekindle, the Fall 2026 Designathon by UW/UX and UW Blueprint, done in one day.",
+        },
+        {
+          src: "/projects/boxtalgia-slide-12.jpg",
+          alt: "Slide 12, AI Use and Sources: the prototype’s code was written with Claude Code and its AI runs through Google AI Studio, while the visual design was created in Figma. Followed by 14 numbered sources on loneliness among immigrants, homesickness, scent- and food-evoked nostalgia, and how possessions carry identity.",
+        },
+        {
+          src: "/projects/boxtalgia-slide-13.jpg",
+          alt: "Slide 13, Thank you: a QR code with “Try it live: boxtalgia.vercel.app.”",
+        },
+      ],
+      deckPdf: "/projects/boxtalgia-case-study.pdf",
+      videoCaption:
+        "Walkthrough of the live prototype: survey, AI-researched box, and checkout.",
+    },
+    tech: [{ name: "Figma", icon: "/home/figma.svg" }],
+    links: [{ label: "Live prototype", href: "https://boxtalgia.vercel.app" }],
+  },
+  {
     slug: "uw-hiring-radar",
     title: "UW Hiring Radar",
     summary:
@@ -40,6 +165,7 @@ export const PROJECTS: Project[] = [
     ],
     image: "/projects/uw-hiring-radar.png",
     alt: "UW Hiring Radar showing a live feed of open club and design team applications",
+    inProgress: true,
     video: "/projects/uw-hiring-radar.mp4",
     tech: [
       { name: "Next.js", icon: "/home/nextjs.svg" },
