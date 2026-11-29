@@ -65,10 +65,11 @@ export const PROJECTS: Project[] = [
       "How different is the game in the Professional Women’s Hockey League from the NHL? This analysis compares the two across scoring, league-wide rates, shot locations, shot types and angles, and goaltending, using every regular-season game from 2023-24 (the PWHL’s first season) to 2025-26.",
       "PWHL games are lower scoring and tighter: 4.7 goals a game against 6.1 in the NHL, with half of PWHL games decided by a single goal. Teams in both leagues get about the same number of shots on goal, so the gap comes from what happens to those shots — 7.8% of PWHL shots go in, compared with 9.9% in the NHL.",
       "It isn’t shot selection. PWHL teams shoot from just as close and from slightly more central angles, and if their shots went in as often as similar NHL shots, they would score slightly more than the NHL does. The whole gap is in finishing or goaltending, and it sits in close and mid-range wrist shots and backhands.",
-      "Built in R with the tidyverse, using play-by-play data from the PWHL and NHL through fastRhockey and rinks drawn with sportyR. Shot quality and goals saved above expected come from logistic regressions on shot distance, angle and type.",
+      "Within each league, who takes the shot matters far more than who stops it. After adjusting for shot quality, the typical difference between shooters is about 1.9 percentage points of shooting %, against 0.5 (NHL) and 0.6 (PWHL) between goalies. That compares players within a league, so it can’t say how much of the gap between the leagues comes from shooting versus goaltending.",
+      "Built in R with the tidyverse, using play-by-play data from the PWHL and NHL through fastRhockey and rinks drawn with sportyR. Shot quality and goals saved above expected come from logistic regressions on shot distance, angle and type, and the shooter and goalie comparison adds a random effect for each player with lme4.",
     ],
     image: "/home/project-pwhl.png",
-    alt: "Hex-bin shot location maps comparing the PWHL and NHL",
+    alt: "Hex-bin maps of where shots are taken from in the NHL and PWHL, both clustered in front of the net",
     fit: "contain",
     figures: [
       {
@@ -89,10 +90,19 @@ export const PROJECTS: Project[] = [
         width: 2700,
         height: 1650,
       },
+      {
+        src: "/projects/pwhl-15_shooters_vs_goalies.png",
+        alt: "Chart of the typical difference in shooting percentage between shooters and between goalies: 1.9 points for shooters in both leagues, against 0.5 for NHL goalies and 0.6 for PWHL goalies",
+        width: 2400,
+        height: 1650,
+      },
     ],
     tech: [{ name: "R", icon: "/home/r.svg" }],
     links: [
-      { label: "GitHub", href: "https://github.com/clim08-source/pwhl-vs-nhl" },
+      {
+        label: "Live site",
+        href: "https://clim08-source.github.io/pwhl-vs-nhl/",
+      },
     ],
   },
   {
