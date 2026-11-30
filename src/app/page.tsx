@@ -63,7 +63,7 @@ const TOOLKIT = [
 export default function Home() {
   return (
     <div className="flex flex-1 flex-col bg-cream text-forest">
-      <main className="flex flex-col">
+      <main id="main" className="flex flex-col">
         <GuitarHero />
 
         {/* Recent projects */}

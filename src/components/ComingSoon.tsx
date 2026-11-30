@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function ComingSoon({ section }: { section: string }) {
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-6 bg-cream px-4 py-24 text-center text-forest">
+    <main id="main" className="flex flex-1 flex-col items-center justify-center gap-6 bg-cream px-4 py-24 text-center text-forest">
       <p className="font-display text-[clamp(20px,3vw,32px)] uppercase leading-none">
         {section}
       </p>

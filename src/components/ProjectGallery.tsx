@@ -187,7 +187,7 @@ export default function ProjectGallery({
         onClick={(e) => {
           if (e.target === e.currentTarget) setOpen(null);
         }}
-        className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none overflow-y-auto bg-transparent px-4 py-8 backdrop:bg-black/50 md:py-12"
+        className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-transparent px-4 py-8 backdrop:bg-black/50 md:py-12"
       >
         {open !== null && project && (
           <div
@@ -220,7 +220,7 @@ export default function ProjectGallery({
 function DetailsHeading({ project: p }: { project: GalleryProject }) {
   return (
     <>
-      <h2 className="pr-10 font-display text-[clamp(32px,5vw,64px)] leading-none text-forest">
+      <h2 className="pr-10 text-balance font-display text-[clamp(32px,5vw,64px)] leading-none text-forest">
         {p.title}
       </h2>
       {p.award && (

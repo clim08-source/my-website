@@ -65,7 +65,7 @@ export default function Page() {
 
   return (
     <div className="flex flex-1 flex-col bg-cream text-forest">
-      <main className="flex flex-col">
+      <main id="main" className="flex flex-col">
         {/* Like the home hero, this is an illustrated canvas that scales
             proportionally with the viewport (capped at 1440px). overflow-clip
             rather than overflow-hidden: a hidden box can still be scrolled by
@@ -114,7 +114,7 @@ export default function Page() {
                 fontSize: `max(${u(64)}, 20px)`,
               }}
             >
-              Currently learning to use..
+              Currently learning to use…
             </h2>
             <p
               className="absolute font-hand leading-none"
@@ -124,7 +124,7 @@ export default function Page() {
                 fontSize: `max(${u(80)}, 26px)`,
               }}
             >
-              wouldn’t you like to know....
+              wouldn’t you like to know…
             </p>
           </div>
         </section>

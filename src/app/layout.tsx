@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { BBH_Bogle, Commissioner } from "next/font/google";
 import localFont from "next/font/local";
 import Image from "next/image";
@@ -26,6 +26,11 @@ export const metadata: Metadata = {
     "Systems Design Engineering @ UWaterloo. Projects, toolkit and more.",
 };
 
+export const viewport: Viewport = {
+  themeColor: "#f5efdf",
+  colorScheme: "light",
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -33,6 +38,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${commissioner.variable} ${bogle.variable} ${handwriting.variable} h-full antialiased`}
     >
       <body className="relative min-h-full flex flex-col">
+        <a
+          href="#main"
+          className="sr-only z-50 rounded-full bg-forest px-4 py-2 text-cream focus:not-sr-only focus:fixed focus:top-3 focus:left-1/2 focus:-translate-x-1/2"
+        >
+          Skip to content
+        </a>
         {/* Plain <a> (not <Link>) so clicking it on the home page does a full
             reload and replays the intro animation. */}
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- full reload is intended */}

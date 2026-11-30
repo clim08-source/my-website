@@ -267,7 +267,7 @@ export default function GuitarHero() {
             {link && (
               <span
                 aria-hidden
-                className="pointer-events-none absolute translate-y-1 whitespace-nowrap rounded-full border-forest bg-cream font-hand leading-none text-forest opacity-0 shadow-sm transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
+                className="pointer-events-none absolute translate-y-1 whitespace-nowrap rounded-full border-forest bg-cream font-hand leading-none text-forest opacity-0 shadow-sm transition-[opacity,translate] duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
                 style={{
                   left: u(link.at),
                   bottom: u(6),
@@ -321,7 +321,7 @@ export default function GuitarHero() {
         className="absolute whitespace-nowrap font-hand"
         style={{ left: u(638), top: u(759), fontSize: u(50) }}
       >
-        Pluck one - turn your sound up!
+        Pluck one — turn your sound up!
       </p>
 
       <div
