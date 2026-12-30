@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { NAV_LINK, NAV_TEXT } from "@/components/SiteNav";
 
 const GITHUB_URL = "https://github.com/clim08-source";
 const EMAIL = "c55lim@uwaterloo.ca";
@@ -11,10 +12,10 @@ const SOCIALS = [
 ].filter((s) => s.href);
 
 const FOOTER_LINKS = [
-  { label: "Home", href: "/", width: "md:w-[70px]" },
-  { label: "Projects", href: "/projects", width: "md:w-[90px]" },
-  { label: "Experience", href: "/experience", width: "md:w-[100px]" },
-  { label: "About me", href: "/about", width: "md:w-[106px]" },
+  { label: "home", href: "/" },
+  { label: "projects", href: "/projects" },
+  { label: "experience", href: "/experience" },
+  { label: "about me", href: "/about" },
 ];
 
 export default function SiteFooter({
@@ -47,12 +48,12 @@ export default function SiteFooter({
           ))}
         </ul>
         <nav aria-label="Footer">
-          <ul className="flex gap-4 md:gap-[22px]">
+          <ul className={`flex gap-4 lg:gap-[calc(36*var(--u))] ${NAV_TEXT}`}>
             {FOOTER_LINKS.map((l) => (
-              <li key={l.label} className={l.width}>
+              <li key={l.label}>
                 <Link
                   href={l.href}
-                  className="block py-[13px] pl-1 text-[14px] leading-normal underline hover:opacity-70"
+                  className={NAV_LINK}
                 >
                   {l.label}
                 </Link>

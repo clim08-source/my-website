@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 const NAV_LINKS = [
@@ -6,7 +7,13 @@ const NAV_LINKS = [
   { label: "about me", href: "/about" },
 ];
 
-/** Star logo and page links, laid over the top of every page's canvas. */
+/** Type size and link style shared with the footer, so both navs match. */
+export const NAV_TEXT =
+  "text-[15px] leading-normal lg:text-[length:max(calc(24*var(--u)),16px)]";
+export const NAV_LINK =
+  "block py-2 decoration-2 underline-offset-4 hover:underline";
+
+/** Logo and page links, laid over the top of every page's canvas. */
 export default function SiteNav({
   className = "text-black",
 }: {
@@ -19,18 +26,25 @@ export default function SiteNav({
       <Link
         href="/"
         aria-label="Caitlin Lim — home"
-        className="block aspect-[70.36/62.59] w-11 transition-transform duration-200 hover:-rotate-12 hover:scale-105 lg:w-[max(calc(70.36*var(--u)),44px)]"
+        className="block w-16 shrink-0 transition-transform duration-200 hover:-rotate-3 hover:scale-105 lg:-mt-[calc(12*var(--u))] lg:-ml-[calc(8*var(--u))] lg:w-[calc(100*var(--u))]"
       >
-        {/* eslint-disable-next-line @next/next/no-img-element -- decorative SVG */}
-        <img src="/art/star.svg" alt="" className="block size-full" />
+        <Image
+          src="/home/logo.png"
+          alt=""
+          width={480}
+          height={333}
+          loading="eager"
+          sizes="(min-width: 1024px) 7vw, 64px"
+          className="h-auto w-full"
+        />
       </Link>
       <nav aria-label="Main">
-        <ul className="flex gap-4 text-[15px] leading-normal lg:gap-[calc(36*var(--u))] lg:pt-[calc(25*var(--u))] lg:text-[length:max(calc(24*var(--u)),16px)]">
+        <ul className={`flex gap-4 lg:gap-[calc(36*var(--u))] lg:pt-[calc(25*var(--u))] ${NAV_TEXT}`}>
           {NAV_LINKS.map((l) => (
             <li key={l.href}>
               <Link
                 href={l.href}
-                className="block py-2 decoration-2 underline-offset-4 hover:underline lg:py-0"
+                className={`${NAV_LINK} lg:py-0`}
               >
                 {l.label}
               </Link>
