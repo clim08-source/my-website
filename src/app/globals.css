@@ -5,6 +5,7 @@
   --color-navy: #133a51;
   --color-forest: #283e32;
   --color-rose: #c6aaa3;
+  --color-sand: #e6d8bd;
   --color-ink: #1e1e1e;
   --font-sans: var(--font-archivo);
   --font-display: var(--font-archivo-black);
@@ -19,8 +20,9 @@
 }
 
 /* The home hero also shrinks to fit a short window, down to 62% of its
-   full-width size. --m / --mx size the mountains, which always span the full
-   width even when the canvas is narrower. */
+   full-width size, leaving 64px for the water below to show there is more.
+   --m / --mx size the mountains, which always span the full width even when
+   the canvas is narrower. */
 .hero-canvas {
   --m: calc(100cqw / 900);
   --mx: calc(100cqw / 900);
@@ -28,7 +30,7 @@
 
 @media (width >= 64rem) {
   .hero-canvas {
-    --u: min(100cqw / 1512, max(100svh / 982, 62cqw / 1512));
+    --u: min(100cqw / 1512, max((100svh - 64px) / 982, 62cqw / 1512));
     --m: var(--u);
     --mx: calc(100cqw / 1512);
   }
