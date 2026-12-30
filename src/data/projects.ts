@@ -8,9 +8,6 @@ export type ProjectCard = {
   alt: string;
   /** Tailwind object-position class, when the centre crop isn't right. */
   position?: string;
-  /** Top-left corner on the 1512-wide projects canvas, in design px. */
-  x: number;
-  y: number;
   /** The caption sits on the dark part of the background. */
   onDark?: boolean;
 };
@@ -66,7 +63,7 @@ export type Project = {
 };
 
 /**
- * In reading order down the projects page; each card's x/y places it there.
+ * In reading order down the projects page, alternating right and left.
  */
 export const PROJECTS: Project[] = [
   {
@@ -76,8 +73,6 @@ export const PROJECTS: Project[] = [
       method: "comparisons and shot maps in R",
       image: "/projects/covers/pwhl.png",
       alt: "Hex-bin maps of where shots are taken from in the NHL and PWHL, both clustered in front of the net",
-      x: 37,
-      y: 902,
     },
     title: "PWHL vs NHL",
     summary:
@@ -133,8 +128,6 @@ export const PROJECTS: Project[] = [
       method: "uw designathon winner",
       image: "/projects/covers/boxtalgia.png",
       alt: "Boxtalgia home page: “Nostalgia in a box” drawn on the side of a box",
-      x: 794,
-      y: 1258,
       onDark: true,
     },
     title: "Boxtalgia",
@@ -236,8 +229,6 @@ export const PROJECTS: Project[] = [
       image: "/projects/covers/uw-hiring-radar.png",
       alt: "UW Hiring Radar showing a live feed of open club and design team applications",
       position: "object-top",
-      x: 34,
-      y: 1692,
       onDark: true,
     },
     title: "UW Hiring Radar",
@@ -275,8 +266,6 @@ export const PROJECTS: Project[] = [
       method: "full-stack web app",
       image: "/projects/covers/homebuddy.png",
       alt: "HomeBuddy voice assistant greeting a patient",
-      x: 779,
-      y: 2047,
       onDark: true,
     },
     title: "HomeBuddy",
@@ -329,8 +318,6 @@ export const PROJECTS: Project[] = [
       method: "statistical analysis in R",
       image: "/projects/covers/wnba.png",
       alt: "Chart comparing home court advantage for WNBA and NBA teams that share an arena",
-      x: 24,
-      y: 2458,
       onDark: true,
     },
     title: "W/NBA Home Court",

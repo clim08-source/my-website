@@ -178,6 +178,26 @@ body {
   }
 }
 
+/* Project cards slide and fade in from whichever side they scroll in from.
+   The hidden state is set by useScrollReveal in ProjectGallery. */
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-reveal {
+    transition:
+      opacity 0.6s ease-out,
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  [data-offscreen] > .scroll-reveal {
+    opacity: 0;
+    transform: translateY(80px) scale(0.94);
+    transition: none;
+  }
+
+  [data-offscreen="above"] > .scroll-reveal {
+    transform: translateY(-80px) scale(0.94);
+  }
+}
+
 /* Project popup: lock the page behind it and pop the frame in */
 body:has(dialog[open]) {
   overflow: hidden;

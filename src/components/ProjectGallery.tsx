@@ -22,8 +22,6 @@ const WORK_IN_PROGRESS: ProjectCard = {
   method: "work in progress",
   image: "/projects/covers/wip.png",
   alt: "Three caped heroes seen from behind, with the title Dispatch across them",
-  x: 781,
-  y: 443,
 };
 
 /**
@@ -45,12 +43,42 @@ const setHash = (id: string | null) => {
   window.dispatchEvent(new Event("hashchange"));
 };
 
+/**
+ * Marks each card in the list with the side of the screen it is off
+ * (data-offscreen="above" | "below"), so CSS can slide it in from there every
+ * time it scrolls into view. Without JS the cards are simply visible.
+ */
+function useScrollReveal() {
+  const listRef = useRef<HTMLUListElement>(null);
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting, intersectionRatio, boundingClientRect } of entries) {
+          const card = target as HTMLElement;
+          if (!isIntersecting) {
+            card.dataset.offscreen = boundingClientRect.top > 0 ? "below" : "above";
+          } else if (intersectionRatio >= 0.15) {
+            delete card.dataset.offscreen;
+          }
+        }
+      },
+      { threshold: [0, 0.15] },
+    );
+    for (const card of list.children) observer.observe(card);
+    return () => observer.disconnect();
+  }, []);
+  return listRef;
+}
+
 export default function ProjectGallery({
   projects,
 }: {
   projects: GalleryProject[];
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const listRef = useScrollReveal();
   const hash = useSyncExternalStore(subscribeToHash, getHash, () => "");
   const found = projects.findIndex((p) => p.slug === hash);
   const open = found !== -1 ? found : null;
@@ -69,29 +97,36 @@ export default function ProjectGallery({
 
   return (
     <>
-      {/* Two staggered columns, each card placed in design px; a single
-          column below lg. */}
-      <ul className="relative flex flex-col gap-10 px-4 pt-10 lg:static lg:block lg:p-0">
-        <li className={CARD_CLASS} style={cardPosition(WORK_IN_PROGRESS)}>
-          <CardFace card={WORK_IN_PROGRESS} />
+      {/* Two staggered columns, each card placed by cardPosition; a
+          single column below lg. */}
+      <ul
+        ref={listRef}
+        className="relative flex flex-col gap-10 px-4 pt-10 lg:static lg:block lg:p-0"
+      >
+        <li className={CARD_CLASS} style={cardPosition(0)}>
+          <div className="scroll-reveal">
+            <CardFace card={WORK_IN_PROGRESS} />
+          </div>
         </li>
-        {projects.map(
-          (p) =>
+        {projects.filter((p) => p.card).map(
+          (p, i) =>
             p.card && (
               <li
                 key={p.slug}
                 className={CARD_CLASS}
-                style={cardPosition(p.card)}
+                style={cardPosition(i + 1)}
               >
-                <button
-                  type="button"
-                  aria-label={`Open ${p.title}: ${p.card.question}`}
-                  aria-haspopup="dialog"
-                  onClick={() => setHash(p.slug)}
-                  className="group block w-full cursor-pointer text-left transition-transform duration-200 hover:-translate-y-1"
-                >
-                  <CardFace card={p.card} />
-                </button>
+                <div className="scroll-reveal">
+                  <button
+                    type="button"
+                    aria-label={`Open ${p.title}: ${p.card.question}`}
+                    aria-haspopup="dialog"
+                    onClick={() => setHash(p.slug)}
+                    className="group block w-full cursor-pointer text-left transition-transform duration-200 hover:-translate-y-1"
+                  >
+                    <CardFace card={p.card} />
+                  </button>
+                </div>
               </li>
             ),
         )}
@@ -138,8 +173,16 @@ export default function ProjectGallery({
 const CARD_CLASS =
   "lg:absolute lg:top-[calc(var(--y)*var(--u))] lg:left-[calc(var(--x)*var(--u))] lg:w-[calc(700*var(--u))]";
 
-const cardPosition = (card: ProjectCard) =>
-  ({ "--x": card.x, "--y": card.y }) as React.CSSProperties;
+/**
+ * Slot for the nth card, in design px: right, left, right… with each card the
+ * same step below the last. The 700-wide cards leave equal thirds of the
+ * 1512 canvas as the outer margins and the gap between columns.
+ */
+const cardPosition = (n: number) =>
+  ({
+    "--x": n % 2 === 0 ? 774.67 : 37.33,
+    "--y": 443 + n * 403,
+  }) as React.CSSProperties;
 
 /** Cover image with the question it answers and how underneath. */
 function CardFace({ card }: { card: ProjectCard }) {
