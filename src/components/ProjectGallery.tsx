@@ -2,26 +2,29 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useSyncExternalStore } from "react";
-import BronzeMedal from "@/components/BronzeMedal";
-import type { Project } from "@/data/projects";
+import type { Project, ProjectCard } from "@/data/projects";
 
 type CaseStudy = NonNullable<Project["caseStudy"]>;
 
 /** A project plus whether its demo video file is actually there yet. */
 export type GalleryProject = Project & { hasVideo: boolean };
 
-/** Frame colours, left to right, top to bottom. */
+/** Popup frame colours, cycled through in project order. */
 const FRAME_COLORS = [
-  "#c4582e",
-  "#f1a344",
-  "#ffcb3d",
-  "#d97757",
-  "#f1a344",
-  "#c4582e",
+  "var(--color-navy)",
+  "var(--color-forest)",
+  "var(--color-rose)",
 ];
 
-/** Frame design px (619-wide frame) → units relative to the frame's width. */
-const f = (px: number) => `calc(${px} * 100cqw / 619)`;
+/** Tile for what's being built right now: nothing to open yet. */
+const WORK_IN_PROGRESS: ProjectCard = {
+  question: "work in progress",
+  method: "work in progress",
+  image: "/projects/covers/wip.png",
+  alt: "Three caped heroes seen from behind, with the title Dispatch across them",
+  x: 781,
+  y: 443,
+};
 
 /**
  * Which popup is open lives in the URL hash (/projects#homebuddy), so other
@@ -50,9 +53,8 @@ export default function ProjectGallery({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const hash = useSyncExternalStore(subscribeToHash, getHash, () => "");
   const found = projects.findIndex((p) => p.slug === hash);
-  const open = found !== -1 && found < FRAME_COLORS.length ? found : null;
-  const setOpen = (i: number | null) =>
-    setHash(i === null ? null : projects[i].slug);
+  const open = found !== -1 ? found : null;
+  const close = () => setHash(null);
   const project = open !== null ? projects[open] : undefined;
 
   useEffect(() => {
@@ -67,151 +69,101 @@ export default function ProjectGallery({
 
   return (
     <>
-      {/* 2 columns on the 1440px canvas (frames at x=35 and x=769, rows at
-          y=373, 880 and 1431); a single column on phones. */}
-      <div className="grid grid-cols-1 gap-[18px] px-4 md:grid-cols-2 md:gap-x-[calc(115*100cqw/1440)] md:gap-y-[calc(67*100cqw/1440)] md:pr-[calc(52*100cqw/1440)] md:pl-[calc(35*100cqw/1440)]">
-        {FRAME_COLORS.map((color, i) => {
-          const p = projects[i];
-          const frame = (
-            <>
-              <span
-                className="absolute inset-0"
-                style={{ backgroundColor: color, borderRadius: f(20) }}
-              />
-              <span
-                className="absolute flex flex-col overflow-hidden bg-white"
-                style={{
-                  left: f(42),
-                  top: f(45),
-                  width: f(530),
-                  height: f(350),
-                  borderRadius: f(10),
-                }}
+      {/* Two staggered columns, each card placed in design px; a single
+          column below lg. */}
+      <ul className="relative flex flex-col gap-10 px-4 pt-10 lg:static lg:block lg:p-0">
+        <li className={CARD_CLASS} style={cardPosition(WORK_IN_PROGRESS)}>
+          <CardFace card={WORK_IN_PROGRESS} />
+        </li>
+        {projects.map(
+          (p) =>
+            p.card && (
+              <li
+                key={p.slug}
+                className={CARD_CLASS}
+                style={cardPosition(p.card)}
               >
-                {p ? (
-                  <>
-                    <span className="relative block min-h-0 flex-1">
-                      <Image
-                        src={p.image}
-                        alt={p.alt}
-                        fill
-                        sizes="(min-width: 1440px) 530px, (min-width: 768px) 37vw, 80vw"
-                        className={
-                          p.fit === "contain"
-                            ? "object-contain"
-                            : "object-cover object-top"
-                        }
-                      />
-                      {p.inProgress && (
-                        <span
-                          className="absolute block rotate-45 bg-forest text-center font-display leading-none tracking-wide text-white uppercase shadow-[0_2px_4px_rgba(0,0,0,0.25)]"
-                          style={{
-                            top: f(30),
-                            right: f(-62),
-                            width: f(240),
-                            padding: `${f(7)} 0`,
-                            fontSize: `max(${f(15)}, 9px)`,
-                          }}
-                        >
-                          In progress
-                        </span>
-                      )}
-                      {p.award && (
-                        <BronzeMedal
-                          title={p.award.title}
-                          subtitle={p.award.event}
-                          className="absolute top-[4%] right-[3%] w-[clamp(48px,19%,100px)]"
-                        />
-                      )}
-                    </span>
-                    <span
-                      className="block"
-                      style={{ padding: `${f(12)} ${f(18)} ${f(14)}` }}
-                    >
-                      <span
-                        className="block font-display leading-tight text-forest"
-                        style={{ fontSize: `max(${f(28)}, 16px)` }}
-                      >
-                        {p.title}
-                      </span>
-                      <span
-                        className="mt-[0.2em] line-clamp-2 block leading-snug text-black"
-                        style={{ fontSize: `max(${f(15)}, 11px)` }}
-                      >
-                        {p.summary}
-                      </span>
-                    </span>
-                  </>
-                ) : (
-                  <span
-                    className="flex h-full items-center justify-center text-center font-hand leading-none text-forest"
-                    style={{ fontSize: f(64) }}
-                  >
-                    more in the works!
-                  </span>
-                )}
-              </span>
-            </>
-          );
-          const frameClass =
-            "@container relative block aspect-[619/440] text-left md:nth-[n+5]:mt-[calc(44*100cqw/1440)]";
-          // Frames without a project yet are just a sign, not a button.
-          if (!p) {
-            return (
-              <div key={i} className={frameClass}>
-                {frame}
-              </div>
-            );
-          }
-          return (
-            <button
-              key={p.slug}
-              type="button"
-              aria-label={`Open ${p.title}`}
-              aria-haspopup="dialog"
-              onClick={() => setOpen(i)}
-              className={`${frameClass} cursor-pointer outline-offset-4 outline-forest transition-transform duration-200 hover:-translate-y-1 hover:scale-[1.01] focus-visible:outline-2`}
-            >
-              {frame}
-            </button>
-          );
-        })}
-      </div>
+                <button
+                  type="button"
+                  aria-label={`Open ${p.title}: ${p.card.question}`}
+                  aria-haspopup="dialog"
+                  onClick={() => setHash(p.slug)}
+                  className="group block w-full cursor-pointer text-left transition-transform duration-200 hover:-translate-y-1"
+                >
+                  <CardFace card={p.card} />
+                </button>
+              </li>
+            ),
+        )}
+      </ul>
 
       {/* The dialog itself is the full-screen scroll area; clicking it
           (anywhere outside the popup) closes it, as does Escape. */}
       <dialog
         ref={dialogRef}
         aria-label={project?.title}
-        onClose={() => setOpen(null)}
+        onClose={() => close()}
         onClick={(e) => {
-          if (e.target === e.currentTarget) setOpen(null);
+          if (e.target === e.currentTarget) close();
         }}
         className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-transparent px-4 py-8 backdrop:bg-black/50 md:py-12"
       >
         {open !== null && project && (
           <div
-            className="animate-popup-in relative mx-auto flex w-full max-w-[1191px] rounded-[20px]"
+            className="animate-popup-in relative mx-auto flex w-full max-w-[1191px]"
             style={{
-              backgroundColor: FRAME_COLORS[open],
+              backgroundColor: FRAME_COLORS[open % FRAME_COLORS.length],
               // 32 / 37 / 44 / 37 design px on a 1191px-wide popup
               padding: "2.69% 3.11% 3.69%",
             }}
           >
-            <div className="min-w-0 flex-1 rounded-[10px] bg-sand">
+            <div className="min-w-0 flex-1 bg-mist">
               <ProjectDetails project={project} />
             </div>
             <button
               type="button"
               aria-label="Close"
-              onClick={() => setOpen(null)}
-              className="absolute top-[max(3.2%,14px)] right-[max(3.8%,14px)] flex size-10 cursor-pointer items-center justify-center rounded-full text-[28px] leading-none text-black/70 transition-colors hover:bg-black/10"
+              onClick={() => close()}
+              className="absolute top-5 right-5 md:top-12 md:right-14 flex size-10 cursor-pointer items-center justify-center rounded-full text-[28px] leading-none text-black/70 transition-colors hover:bg-black/10"
             >
               <span aria-hidden>×</span>
             </button>
           </div>
         )}
       </dialog>
+    </>
+  );
+}
+
+const CARD_CLASS =
+  "lg:absolute lg:top-[calc(var(--y)*var(--u))] lg:left-[calc(var(--x)*var(--u))] lg:w-[calc(700*var(--u))]";
+
+const cardPosition = (card: ProjectCard) =>
+  ({ "--x": card.x, "--y": card.y }) as React.CSSProperties;
+
+/** Cover image with the question it answers and how underneath. */
+function CardFace({ card }: { card: ProjectCard }) {
+  return (
+    <>
+      <span className="relative block aspect-[700/469] overflow-hidden bg-white">
+        <Image
+          src={card.image}
+          alt={card.alt}
+          fill
+          sizes="(min-width: 1024px) 47vw, 100vw"
+          className={`object-cover ${card.position ?? ""}`}
+        />
+      </span>
+      <span
+        className={`mt-2 flex items-start justify-between gap-4 text-[14px] leading-normal lg:mt-[calc(15*var(--u))] lg:text-[length:max(calc(16*var(--u)),12px)] ${
+          card.onDark ? "text-mist" : "text-black"
+        }`}
+      >
+        <span className="font-display decoration-2 underline-offset-4 group-hover:underline">
+          {card.question}
+        </span>
+        <span className="text-right">{card.method}</span>
+      </span>
     </>
   );
 }
@@ -228,6 +180,11 @@ function DetailsHeading({ project: p }: { project: GalleryProject }) {
           {p.award.label ?? `${p.award.title} — ${p.award.event}`}
         </p>
       )}
+      {p.inProgress && (
+        <p className="mt-2 font-hand text-[clamp(26px,3vw,36px)] leading-none text-black">
+          in progress
+        </p>
+      )}
     </>
   );
 }
@@ -242,7 +199,7 @@ function DemoVideo({
 }) {
   return (
     <div
-      className={`relative aspect-video overflow-hidden rounded-[10px] ${
+      className={`relative aspect-video overflow-hidden ${
         p.video ? "bg-black" : "bg-white"
       } ${className}`}
     >
@@ -287,7 +244,7 @@ function ProjectLinks({ links }: { links: Project["links"] }) {
             href={l.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-hand text-[30px] leading-none text-forest underline decoration-2 underline-offset-4 hover:opacity-70"
+            className="text-[18px] leading-normal text-forest underline decoration-2 underline-offset-4 hover:opacity-70"
           >
             {l.label} →
           </a>
@@ -305,7 +262,7 @@ function TechIcons({ tech, label }: { tech: Project["tech"]; label: string }) {
         <li
           key={t.name}
           title={t.name}
-          className="flex size-11 items-center justify-center rounded-[24%] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.08),0_3px_8px_rgba(0,0,0,0.08)] ring-1 ring-black/5"
+          className="flex size-11 items-center justify-center bg-white shadow-[0_1px_2px_rgba(0,0,0,0.08),0_3px_8px_rgba(0,0,0,0.08)] ring-1 ring-black/5"
         >
           <Image
             src={t.icon}
@@ -351,7 +308,7 @@ function ProjectDetails({ project: p }: { project: GalleryProject }) {
               width={fig.width}
               height={fig.height}
               sizes="(min-width: 1191px) 492px, (min-width: 768px) 42vw, 90vw"
-              className="h-auto w-full rounded-[10px] bg-white"
+              className="h-auto w-full bg-white"
             />
           ))}
         </div>
@@ -393,11 +350,11 @@ function CaseStudyDetails({
         <h3 id={id("glance")} className="sr-only">
           At a glance
         </h3>
-        <div className="rounded-[10px] bg-white/60 p-5 ring-1 ring-black/5 md:p-6">
+        <div className="bg-white/60 p-5 ring-1 ring-black/5 md:p-6">
           <dl className="grid gap-x-8 gap-y-3 text-[15px] leading-snug sm:grid-cols-2 lg:grid-cols-3">
             {cs.glance.map((row) => (
               <div key={row.label}>
-                <dt className="text-[13px] tracking-wide text-black/60 uppercase">
+                <dt className="font-mono text-[13px] text-black/70 lowercase">
                   {row.label}
                 </dt>
                 <dd className="mt-0.5">{row.value}</dd>
@@ -432,7 +389,7 @@ function CaseStudyDetails({
                 height={cs.slideHeight}
                 loading={i < 2 ? "eager" : "lazy"}
                 sizes="(min-width: 1191px) 1005px, 90vw"
-                className="h-auto w-full rounded-[10px] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.08),0_3px_8px_rgba(0,0,0,0.08)]"
+                className="h-auto w-full bg-white shadow-[0_1px_2px_rgba(0,0,0,0.08),0_3px_8px_rgba(0,0,0,0.08)]"
               />
             </li>
           ))}
@@ -441,7 +398,7 @@ function CaseStudyDetails({
           <a
             href={cs.deckPdf}
             download
-            className="font-hand text-[30px] leading-none text-forest underline decoration-2 underline-offset-4 hover:opacity-70"
+            className="text-[18px] leading-normal text-forest underline decoration-2 underline-offset-4 hover:opacity-70"
           >
             Download the deck (PDF) →
           </a>

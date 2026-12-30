@@ -267,7 +267,7 @@ export default function GuitarHero() {
             {link && (
               <span
                 aria-hidden
-                className="pointer-events-none absolute translate-y-1 whitespace-nowrap rounded-full border-forest bg-cream font-hand leading-none text-forest opacity-0 shadow-sm transition-[opacity,translate] duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
+                className="pointer-events-none absolute translate-y-1 whitespace-nowrap rounded-full border-forest bg-mist font-hand leading-none text-forest opacity-0 shadow-sm transition-[opacity,translate] duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
                 style={{
                   left: u(link.at),
                   bottom: u(6),
@@ -325,7 +325,7 @@ export default function GuitarHero() {
       </p>
 
       <div
-        className="absolute bottom-0 h-px bg-rule"
+        className="absolute bottom-0 h-px bg-ink/20"
         style={{ left: u(64), right: u(64) }}
       />
     </section>

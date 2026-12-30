@@ -1,16 +1,35 @@
+/** How a project shows up on the home and projects pages. */
+export type ProjectCard = {
+  /** The question the project answers, under the left of the cover. */
+  question: string;
+  /** How it was made (or what it won), under the right. */
+  method: string;
+  image: string;
+  alt: string;
+  /** Tailwind object-position class, when the centre crop isn't right. */
+  position?: string;
+  /** Top-left corner on the 1512-wide projects canvas, in design px. */
+  x: number;
+  y: number;
+  /** The caption sits on the dark part of the background. */
+  onDark?: boolean;
+};
+
 export type Project = {
   /** Used in the link to this project: /projects#<slug> opens its popup. */
   slug: string;
   title: string;
-  /** One or two lines shown on the frame on the projects page. */
+  /** One or two lines describing the project. */
   summary: string;
+  /** Leave out to keep a project off the projects page (its link still works). */
+  card?: ProjectCard;
   /** Fuller write-up shown in the popup, one string per paragraph. */
   description: string[];
   image: string;
   alt: string;
   /** "contain" shows the whole image (charts); the default crops to fill. */
   fit?: "contain";
-  /** Shows an "In progress" banner across the frame's top-right corner. */
+  /** Adds "in progress" under the popup's heading. */
   inProgress?: boolean;
   /**
    * title/event are engraved on the medal; label, if given, replaces
@@ -47,12 +66,77 @@ export type Project = {
 };
 
 /**
- * Projects fill the frames on the projects page in order (left to right,
- * top to bottom). Frames without a project stay empty.
+ * In reading order down the projects page; each card's x/y places it there.
  */
 export const PROJECTS: Project[] = [
   {
+    slug: "pwhl-vs-nhl",
+    card: {
+      question: "how do the pwhl and nhl differ?",
+      method: "comparisons and shot maps in R",
+      image: "/projects/covers/pwhl.png",
+      alt: "Hex-bin maps of where shots are taken from in the NHL and PWHL, both clustered in front of the net",
+      x: 37,
+      y: 902,
+    },
+    title: "PWHL vs NHL",
+    summary:
+      "A statistical look at how play in the Professional Women’s Hockey League differs from the NHL.",
+    description: [
+      "How different is the game in the Professional Women’s Hockey League from the NHL? This analysis compares the two across scoring, league-wide rates, shot locations, shot types and angles, and goaltending, using every regular-season game from 2023-24 (the PWHL’s first season) to 2025-26.",
+      "PWHL games are lower scoring and tighter: 4.7 goals a game against 6.1 in the NHL, with half of PWHL games decided by a single goal. Teams in both leagues get about the same number of shots on goal, so the gap comes from what happens to those shots — 7.8% of PWHL shots go in, compared with 9.9% in the NHL.",
+      "It isn’t shot selection. PWHL teams shoot from just as close and from slightly more central angles, and if their shots went in as often as similar NHL shots, they would score slightly more than the NHL does. The whole gap is in finishing or goaltending, and it sits in close and mid-range wrist shots and backhands.",
+      "Within each league, who takes the shot matters far more than who stops it. After adjusting for shot quality, the typical difference between shooters is about 1.9 percentage points of shooting %, against 0.5 (NHL) and 0.6 (PWHL) between goalies. That compares players within a league, so it can’t say how much of the gap between the leagues comes from shooting versus goaltending.",
+      "Built in R with the tidyverse, using play-by-play data from the PWHL and NHL through fastRhockey and rinks drawn with sportyR. Shot quality and goals saved above expected come from logistic regressions on shot distance, angle and type, and the shooter and goalie comparison adds a random effect for each player with lme4.",
+    ],
+    image: "/home/project-pwhl.png",
+    alt: "Hex-bin maps of where shots are taken from in the NHL and PWHL, both clustered in front of the net",
+    fit: "contain",
+    figures: [
+      {
+        src: "/projects/pwhl-01_goals_per_game.png",
+        alt: "Chart of goals per game in the PWHL and NHL",
+        width: 2700,
+        height: 1650,
+      },
+      {
+        src: "/projects/pwhl-14_shot_quality_gap.png",
+        alt: "Chart of PWHL shooting percentage if shots were scored at NHL rates",
+        width: 2700,
+        height: 1500,
+      },
+      {
+        src: "/projects/pwhl-12_shooting_by_type.png",
+        alt: "Chart of shooting percentage by shot type in the PWHL and NHL",
+        width: 2700,
+        height: 1650,
+      },
+      {
+        src: "/projects/pwhl-15_shooters_vs_goalies.png",
+        alt: "Chart of the typical difference in shooting percentage between shooters and between goalies: 1.9 points for shooters in both leagues, against 0.5 for NHL goalies and 0.6 for PWHL goalies",
+        width: 2400,
+        height: 1650,
+      },
+    ],
+    tech: [{ name: "R", icon: "/home/r.svg" }],
+    links: [
+      {
+        label: "Live site",
+        href: "https://clim08-source.github.io/pwhl-vs-nhl/",
+      },
+    ],
+  },
+  {
     slug: "boxtalgia",
+    card: {
+      question: "how can you relive memories?",
+      method: "uw designathon winner",
+      image: "/projects/covers/boxtalgia.png",
+      alt: "Boxtalgia home page: “Nostalgia in a box” drawn on the side of a box",
+      x: 794,
+      y: 1258,
+      onDark: true,
+    },
     title: "Boxtalgia",
     summary: "Personalized nostalgia kits for people far from home.",
     description: [],
@@ -146,6 +230,16 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "uw-hiring-radar",
+    card: {
+      question: "how can we stay up to date with uw?",
+      method: "full-stack web app",
+      image: "/projects/covers/uw-hiring-radar.png",
+      alt: "UW Hiring Radar showing a live feed of open club and design team applications",
+      position: "object-top",
+      x: 34,
+      y: 1692,
+      onDark: true,
+    },
     title: "UW Hiring Radar",
     summary:
       "A live feed of UWaterloo club and design team applications, with a tracker for your own.",
@@ -175,56 +269,16 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    slug: "pwhl-vs-nhl",
-    title: "PWHL vs NHL",
-    summary:
-      "A statistical look at how play in the Professional Women’s Hockey League differs from the NHL.",
-    description: [
-      "How different is the game in the Professional Women’s Hockey League from the NHL? This analysis compares the two across scoring, league-wide rates, shot locations, shot types and angles, and goaltending, using every regular-season game from 2023-24 (the PWHL’s first season) to 2025-26.",
-      "PWHL games are lower scoring and tighter: 4.7 goals a game against 6.1 in the NHL, with half of PWHL games decided by a single goal. Teams in both leagues get about the same number of shots on goal, so the gap comes from what happens to those shots — 7.8% of PWHL shots go in, compared with 9.9% in the NHL.",
-      "It isn’t shot selection. PWHL teams shoot from just as close and from slightly more central angles, and if their shots went in as often as similar NHL shots, they would score slightly more than the NHL does. The whole gap is in finishing or goaltending, and it sits in close and mid-range wrist shots and backhands.",
-      "Within each league, who takes the shot matters far more than who stops it. After adjusting for shot quality, the typical difference between shooters is about 1.9 percentage points of shooting %, against 0.5 (NHL) and 0.6 (PWHL) between goalies. That compares players within a league, so it can’t say how much of the gap between the leagues comes from shooting versus goaltending.",
-      "Built in R with the tidyverse, using play-by-play data from the PWHL and NHL through fastRhockey and rinks drawn with sportyR. Shot quality and goals saved above expected come from logistic regressions on shot distance, angle and type, and the shooter and goalie comparison adds a random effect for each player with lme4.",
-    ],
-    image: "/home/project-pwhl.png",
-    alt: "Hex-bin maps of where shots are taken from in the NHL and PWHL, both clustered in front of the net",
-    fit: "contain",
-    figures: [
-      {
-        src: "/projects/pwhl-01_goals_per_game.png",
-        alt: "Chart of goals per game in the PWHL and NHL",
-        width: 2700,
-        height: 1650,
-      },
-      {
-        src: "/projects/pwhl-14_shot_quality_gap.png",
-        alt: "Chart of PWHL shooting percentage if shots were scored at NHL rates",
-        width: 2700,
-        height: 1500,
-      },
-      {
-        src: "/projects/pwhl-12_shooting_by_type.png",
-        alt: "Chart of shooting percentage by shot type in the PWHL and NHL",
-        width: 2700,
-        height: 1650,
-      },
-      {
-        src: "/projects/pwhl-15_shooters_vs_goalies.png",
-        alt: "Chart of the typical difference in shooting percentage between shooters and between goalies: 1.9 points for shooters in both leagues, against 0.5 for NHL goalies and 0.6 for PWHL goalies",
-        width: 2400,
-        height: 1650,
-      },
-    ],
-    tech: [{ name: "R", icon: "/home/r.svg" }],
-    links: [
-      {
-        label: "Live site",
-        href: "https://clim08-source.github.io/pwhl-vs-nhl/",
-      },
-    ],
-  },
-  {
     slug: "homebuddy",
+    card: {
+      question: "how can we help seniors age at home?",
+      method: "full-stack web app",
+      image: "/projects/covers/homebuddy.png",
+      alt: "HomeBuddy voice assistant greeting a patient",
+      x: 779,
+      y: 2047,
+      onDark: true,
+    },
     title: "HomeBuddy",
     summary:
       "A daily voice check-in that helps seniors age at home instead of in a care facility.",
@@ -270,6 +324,15 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "wnba-home-court",
+    card: {
+      question: "how does home court advantage differ between teams?",
+      method: "statistical analysis in R",
+      image: "/projects/covers/wnba.png",
+      alt: "Chart comparing home court advantage for WNBA and NBA teams that share an arena",
+      x: 24,
+      y: 2458,
+      onDark: true,
+    },
     title: "W/NBA Home Court",
     summary:
       "Does the WNBA get the same home court advantage as the NBA? A comparison, including shared arenas.",
