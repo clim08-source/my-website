@@ -3,8 +3,8 @@ import Link from "next/link";
 import { NAV_LINK, NAV_TEXT } from "@/components/SiteNav";
 
 const GITHUB_URL = "https://github.com/clim08-source";
-const EMAIL = "c55lim@uwaterloo.ca";
-const LINKEDIN_URL = "https://www.linkedin.com/in/limcaitlin/";
+export const EMAIL = "c55lim@uwaterloo.ca";
+export const LINKEDIN_URL = "https://www.linkedin.com/in/limcaitlin/";
 const SOCIALS = [
   { label: "GitHub", icon: "/home/github.svg", href: GITHUB_URL },
   { label: "Email", icon: "/home/email.svg", href: EMAIL && `mailto:${EMAIL}` },
