@@ -17,11 +17,18 @@ const FOOTER_LINKS = [
   { label: "About me", href: "/about", width: "md:w-[106px]" },
 ];
 
-export default function SiteFooter() {
+export default function SiteFooter({
+  className = "bg-mist text-black",
+  iconClassName = "",
+}: {
+  className?: string;
+  /** e.g. "invert" to show the black icons on a dark footer. */
+  iconClassName?: string;
+}) {
   return (
-    <footer className="bg-cream">
-      <div className="relative mx-auto flex h-[72px] w-full max-w-[1440px] items-center justify-between px-4 md:pr-16 md:pl-[54px]">
-        <div className="absolute inset-x-4 top-0 h-px bg-rule md:inset-x-16" />
+    <footer className={className}>
+      <div className="relative mx-auto flex w-full max-w-[1440px] flex-col items-center justify-between px-4 py-3 md:h-[72px] md:flex-row md:py-0 md:pr-16 md:pl-[54px]">
+        <div className="absolute inset-x-4 top-0 h-px bg-current opacity-25 md:inset-x-16" />
         <ul className="flex gap-[10px]">
           {SOCIALS.map((s) => (
             <li key={s.label}>
@@ -32,15 +39,15 @@ export default function SiteFooter() {
                   target: "_blank",
                   rel: "noopener noreferrer",
                 })}
-                className="flex size-[44px] items-center justify-center rounded-full transition-colors hover:bg-black/5"
+                className="flex size-[44px] items-center justify-center rounded-full transition-colors hover:bg-current/10"
               >
-                <Image src={s.icon} alt="" width={24} height={24} />
+                <Image src={s.icon} alt="" width={24} height={24} className={iconClassName} />
               </a>
             </li>
           ))}
         </ul>
         <nav aria-label="Footer">
-          <ul className="flex gap-3 md:gap-[22px]">
+          <ul className="flex gap-4 md:gap-[22px]">
             {FOOTER_LINKS.map((l) => (
               <li key={l.label} className={l.width}>
                 <Link

@@ -1,13 +1,37 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-cream: #f5efdf;
-  --color-sand: #eae7dc;
-  --color-forest: #5D9253;
-  --color-rule: #cdcdbf;
-  --font-sans: var(--font-commissioner);
-  --font-display: var(--font-bogle);
+  --color-mist: #dcdfda;
+  --color-navy: #133a51;
+  --color-forest: #283e32;
+  --color-rose: #c6aaa3;
+  --color-ink: #1e1e1e;
+  --font-sans: var(--font-archivo);
+  --font-display: var(--font-archivo-black);
+  --font-mono: var(--font-jetbrains-mono);
   --font-hand: var(--font-handwriting);
+}
+
+/* One design pixel. Pages are drawn on a 1512px-wide canvas and scale with
+   the nearest @container (the page's own section). */
+:root {
+  --u: calc(100cqw / 1512);
+}
+
+/* The home hero also shrinks to fit a short window, down to 62% of its
+   full-width size. --m / --mx size the mountains, which always span the full
+   width even when the canvas is narrower. */
+.hero-canvas {
+  --m: calc(100cqw / 900);
+  --mx: calc(100cqw / 900);
+}
+
+@media (width >= 64rem) {
+  .hero-canvas {
+    --u: min(100cqw / 1512, max(100svh / 982, 62cqw / 1512));
+    --m: var(--u);
+    --mx: calc(100cqw / 1512);
+  }
 }
 
 @layer base {
@@ -19,7 +43,7 @@
   /* One consistent, on-brand focus ring for keyboard users. Lives in the
      base layer so utilities (e.g. a component's own outline) still win. */
   :focus-visible {
-    outline: 2px solid var(--color-forest);
+    outline: 2px solid currentColor;
     outline-offset: 3px;
   }
 
@@ -51,9 +75,9 @@
 }
 
 body {
-  background: var(--color-cream);
-  color: var(--color-forest);
-  font-family: var(--font-commissioner), Arial, Helvetica, sans-serif;
+  background: var(--color-mist);
+  color: black;
+  font-family: var(--font-archivo), Arial, Helvetica, sans-serif;
 }
 
 /* Guitar string "pluck" vibration */
@@ -132,6 +156,24 @@ body {
   .animate-string-vibrate,
   .animate-letter-drop,
   .animate-hi-in {
+    animation: none;
+  }
+}
+
+/* Big word on the home page, each time it changes */
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.08em);
+  }
+}
+
+.animate-word-in {
+  animation: word-in 0.35s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-word-in {
     animation: none;
   }
 }
