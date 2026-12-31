@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 
 const NAV_LINKS = [
@@ -26,17 +25,9 @@ export default function SiteNav({
       <Link
         href="/"
         aria-label="Caitlin Lim — home"
-        className="block w-16 shrink-0 transition-transform duration-200 hover:-rotate-3 hover:scale-105 lg:-mt-[calc(12*var(--u))] lg:-ml-[calc(8*var(--u))] lg:w-[calc(100*var(--u))]"
+        className="block shrink-0 font-hand text-[56px] leading-none text-logo [-webkit-text-stroke:0.045em_currentColor] [paint-order:stroke_fill] transition-transform duration-200 hover:-rotate-3 hover:scale-105 lg:-mt-[calc(8*var(--u))] lg:text-[length:calc(88*var(--u))]"
       >
-        <Image
-          src="/home/logo.png"
-          alt=""
-          width={480}
-          height={333}
-          loading="eager"
-          sizes="(min-width: 1024px) 7vw, 64px"
-          className="h-auto w-full"
-        />
+        CL
       </Link>
       <nav aria-label="Main">
         <ul className={`flex gap-4 lg:gap-[calc(36*var(--u))] lg:pt-[calc(25*var(--u))] ${NAV_TEXT}`}>
