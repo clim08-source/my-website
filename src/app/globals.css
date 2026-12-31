@@ -36,6 +36,14 @@
   }
 }
 
+/* The projects page draws its canvas as a centred column, about 70% of a
+   laptop's width, so several projects fit on screen at once. */
+@media (width >= 64rem) {
+  .projects-canvas {
+    --u: calc(clamp(940px, 70cqw, 1200px) / 1512);
+  }
+}
+
 @layer base {
   html {
     touch-action: manipulation;
