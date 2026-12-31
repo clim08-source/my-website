@@ -253,9 +253,22 @@ body {
     animation: wiggle 0.45s ease-in-out infinite alternate;
   }
 
+  /* Home page: a figure in the tray wiggles when pointed at or carried. */
+  .figure:is(:hover, :active, :focus-visible) .figure-body {
+    transform-origin: 50% 100%;
+    animation: wiggle 0.3s ease-in-out infinite alternate;
+  }
+
   .hiker:is(:hover, :focus-within, [data-talking]),
   .hiker:is(:hover, :focus-within, [data-talking]) .hiker-body {
     animation-play-state: paused;
+  }
+
+  /* The home page's figures set off as soon as they are dropped, with the
+     mouse still over them, and stop only while held. */
+  .climbing:not(:active):is(:hover, :focus-within),
+  .climbing:not(:active):is(:hover, :focus-within) .hiker-body {
+    animation-play-state: running;
   }
 
   .animate-bubble-up {

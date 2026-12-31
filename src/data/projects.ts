@@ -70,7 +70,7 @@ export const PROJECTS: Project[] = [
     card: {
       question: "how can we help seniors age at home?",
       method: "wie hackathon winner",
-      image: "/projects/covers/homebuddy.png",
+      image: "/home/project-homebuddy.png",
       alt: "HomeBuddy voice assistant greeting a patient",
     },
     title: "HomeBuddy",
@@ -119,7 +119,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "haptic-navigation",
     card: {
-      question: "can you find your way by touch alone?",
+      question: "how can you find your way by touch alone?",
       method: "published research paper",
       image: "/projects/covers/haptic-navigation.png",
       alt: "Labelled drawing of the device: a motor in a wristband on each wrist, wired to a microcontroller and batteries on the upper arm, which connects to a phone app",

@@ -1,0 +1,27 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="55.8102" height="33.7584" viewBox="0 0 55.8102 33.7584" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="dog">
+<g id="Rectangle 21" filter="url(#filter0_d_0_4)">
+<rect x="16.1685" y="8.00012" width="24" height="14" fill="#1E1E1E"/>
+</g>
+<ellipse id="Ellipse 27" cx="13.1685" cy="8.50012" rx="7" ry="6.5" fill="#1E1E1E"/>
+<ellipse id="Ellipse 28" cx="5.1998" cy="4.30363" rx="5.1998" ry="4.30363" transform="matrix(0.999898 -0.0143153 0.0195687 0.999809 0.168504 6.25427)" fill="#1E1E1E"/>
+<path id="Vector 30" d="M39.4876 14.8747C39.7823 14.8074 43.1381 12.9475 46.1425 10.3188C50.1435 4.63349 50.7548 3.28233 51.0736 2.33407C51.1972 1.92895 51.2432 1.67834 51.338 1.00012" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#1E1E1E"/>
+<path id="Vector 31" d="M17.8205 21.0377C17.7192 21.0377 16.3773 21.111 13.238 21.447C5.24666 22.3024 2.39589 22.8169 1.7981 22.5253C1.50336 22.3816 1.30731 22.1033 1.16527 21.8468C1.02323 21.5903 0.961911 21.3275 1.02543 21.1018C1.08896 20.8762 1.27919 20.6956 1.72103 20.6022C2.16288 20.5087 2.85058 20.5078 3.32452 20.5961C4.03781 20.8622 4.49467 21.5034 4.84327 22.3213C4.98161 22.6812 5.04169 22.9289 5.11022 23.6905" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#1E1E1E"/>
+<path id="Vector 32" d="M22.1657 21.5459C22.0906 21.5459 21.5911 21.8531 19.6984 23.4813C15.6947 26.9255 13.1544 29.6797 11.9925 30.4574C11.0839 31.0655 9.56343 32.1599 8.73679 32.5638C7.91016 32.9677 7.83257 32.6614 7.72282 32.3826C7.3072 31.3271 6.83688 30.5987 6.94948 30.0638C7.19253 28.9093 9.37809 29.9429 9.86028 30.2559C10.3084 30.5468 10.3943 31.1513 10.3528 31.6785C10.275 31.9409 10.0819 32.1931 9.86201 32.3532C9.6421 32.5133 9.40119 32.5737 8.84294 32.4065" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#1E1E1E"/>
+<path id="Vector 33" d="M33.1685 21.2147C33.5984 21.2526 35.5475 21.4287 42.0135 23.4821C50.3592 26.1326 51.3453 28.2723 51.6527 28.7032C51.7965 28.9047 51.7048 29.1863 51.5615 29.3422C51.2633 29.6668 50.0623 29.6017 48.7434 29.4512C48.2604 29.3961 48.2392 28.9997 48.2737 28.7089C48.3083 28.418 48.4206 28.1464 48.5852 27.9505C48.7497 27.7546 48.9631 27.6426 49.2052 27.583C49.4473 27.5235 49.7117 27.5197 49.9841 27.5158" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#1E1E1E"/>
+<path id="Vector 34" d="M38.9974 19.0246C41.966 19.0412 49.3112 19.3095 50.9572 19.7583C53.1075 20.3446 54.2887 21.2426 54.6082 21.6017C54.929 21.9624 54.7995 22.7964 54.682 23.6079C54.5935 24.2195 53.8328 24.3981 53.3044 24.5548C53.037 24.6341 52.7457 24.6102 52.4854 24.5326C52.2252 24.455 51.9983 24.2983 51.8433 24.0985C51.5397 23.7072 51.532 23.1478 51.6489 22.7099C52.0044 22.4745 52.5463 22.3643 53.1899 22.2971C53.5362 22.2732 53.9226 22.2697 54.2325 22.2662" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#1E1E1E"/>
+<path id="Vector 35" d="M16.9104 3.37539C17.2671 3.35452 18.2604 3.29579 18.9817 3.30742C19.2674 3.31202 19.4207 3.64581 19.5569 3.91674C19.6814 4.16451 19.7078 4.45664 19.6443 4.72591C19.4538 4.90505 19.1661 5.10396 18.8738 5.332C18.7382 5.42897 18.6287 5.48787 18.5158 5.54855" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#1E1E1E"/>
+</g>
+<defs>
+<filter id="filter0_d_0_4" x="12.1685" y="8.00012" width="32" height="22" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_4"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_4" result="shape"/>
+</filter>
+</defs>
+</svg>
