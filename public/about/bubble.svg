@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="148" height="99" viewBox="0 0 148 99" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="speech bubble">
+<g id="Speech bubble">
+<use xlink:href="#stroke0_0_54" fill="white"/>
+<mask id="stroke1_0_54" fill="white">
+<use xlink:href="#stroke0_0_54"/>
+</mask>
+<path d="M128 0C139.046 0 148 8.95431 148 20V60C148 71.0457 139.046 80 128 80H57.7197L43.5 99L29.2803 80H20C8.95431 80 0 71.0457 0 60V20C0 8.95431 8.95431 0 20 0H128Z" stroke-width="6" stroke-linejoin="round" stroke="#1F2129" mask="url(#stroke1_0_54)"/>
+</g>
+</g>
+<defs>
+<path id="stroke0_0_54" d="M128 0C139.046 0 148 8.95431 148 20V60C148 71.0457 139.046 80 128 80H57.7197L43.5 99L29.2803 80H20C8.95431 80 0 71.0457 0 60V20C0 8.95431 8.95431 0 20 0H128Z"/>
+</defs>
+</svg>

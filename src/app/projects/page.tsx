@@ -31,14 +31,14 @@ export default function Page() {
 
   return (
     <div className="flex flex-1 flex-col bg-navy">
-      {/* A 1512×3970 canvas in a centred column (see .projects-canvas) over
+      {/* A 1512×3970 canvas in a centred column (see .page-canvas) over
           full-width art: mountains, then forest, then water. Below lg
           everything stacks and the art stretches behind it. overflow-clip rather than
           overflow-hidden: a hidden box can still be scrolled by the browser
           (e.g. to a #hash target), which cuts off the title. */}
       <main
         id="main"
-        className="projects-canvas @container relative overflow-clip bg-mist lg:h-[calc(3970*var(--u))]"
+        className="page-canvas @container relative overflow-clip bg-mist lg:h-[calc(3970*var(--u))]"
       >
         {/* eslint-disable-next-line @next/next/no-img-element -- decorative SVG stretched to its design slot */}
         <img

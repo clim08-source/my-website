@@ -36,10 +36,10 @@
   }
 }
 
-/* The projects page draws its canvas as a centred column, about 70% of a
-   laptop's width, so several projects fit on screen at once. */
+/* The projects and about pages draw their canvas as a centred column, about
+   70% of a laptop's width, so more fits on screen at once. */
 @media (width >= 64rem) {
-  .projects-canvas {
+  .page-canvas {
     --u: calc(clamp(940px, 70cqw, 1200px) / 1512);
   }
 }
@@ -205,6 +205,54 @@ body {
 
   [data-offscreen="above"] > .scroll-reveal {
     transform: translateY(-80px) scale(0.94);
+  }
+}
+
+/* About page: hikers go up and down their slope (--dx, --dy) with a little
+   side-to-side wiggle, and stop while pointed at, focused or talking. */
+@keyframes hike {
+  to {
+    translate: var(--dx) var(--dy);
+  }
+}
+
+@keyframes wiggle {
+  from {
+    rotate: -6deg;
+  }
+  to {
+    rotate: 6deg;
+  }
+}
+
+@keyframes bubble-up {
+  from {
+    scale: 0;
+    opacity: 0;
+  }
+  60% {
+    scale: 1.08;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hiker {
+    animation: hike var(--pace) ease-in-out infinite alternate;
+  }
+
+  .hiker-body {
+    transform-origin: 50% 100%;
+    animation: wiggle 0.45s ease-in-out infinite alternate;
+  }
+
+  .hiker:is(:hover, :focus-within, [data-talking]),
+  .hiker:is(:hover, :focus-within, [data-talking]) .hiker-body {
+    animation-play-state: paused;
+  }
+
+  .animate-bubble-up {
+    animation: bubble-up 0.3s ease-out;
   }
 }
 
