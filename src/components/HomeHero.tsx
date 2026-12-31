@@ -13,7 +13,12 @@ type Love = {
   button: string;
   /** The big word after "Caitlin Lim loves". */
   word: string;
-  /** Colour, tracking and nudge (design px from centre) of the big word. */
+  /**
+   * Colour and fit of the big word. The tracking makes every word 1304 design
+   * px wide, so it is centred when it starts at 104; the negative margin takes
+   * off the blank space before its first letter. That width is 6.065em, which
+   * fills the column on small screens.
+   */
   wordClass: string;
   /** Colours of the selected button, and of buttons further down the page. */
   accent: string;
@@ -26,7 +31,7 @@ const LOVES: Love[] = [
   {
     button: "numbers",
     word: "numbers",
-    wordClass: "text-navy tracking-[0.06em]",
+    wordClass: "text-navy -ml-[0.074em] tracking-[0.0942em]",
     accent: "var(--color-navy)",
     onAccent: "var(--color-mist)",
     slug: "pwhl-vs-nhl",
@@ -34,7 +39,7 @@ const LOVES: Love[] = [
   {
     button: "design",
     word: "designing",
-    wordClass: "text-forest lg:pl-[calc(28*var(--u))]",
+    wordClass: "text-forest -ml-[0.074em] tracking-[-0.0162em]",
     accent: "var(--color-forest)",
     onAccent: "var(--color-mist)",
     slug: "boxtalgia",
@@ -42,7 +47,7 @@ const LOVES: Love[] = [
   {
     button: "creating",
     word: "creating",
-    wordClass: "text-rose tracking-[0.06em]",
+    wordClass: "text-rose -ml-[0.045em] tracking-[0.0584em]",
     accent: "var(--color-rose)",
     onAccent: "black",
     slug: "uw-hiring-radar",
@@ -88,16 +93,16 @@ export default function HomeHero({ children }: { children?: ReactNode }) {
           <SiteNav />
 
           <h1>
-            <span data-solid className="text-[12cqw] leading-none lg:absolute lg:top-[calc(76*var(--u))] lg:left-[calc(104*var(--u))] lg:text-[length:calc(96*var(--u))] lg:leading-normal">
+            <span data-solid className="-ml-[0.0514em] text-[12cqw] leading-none lg:absolute lg:top-[calc(76*var(--u))] lg:left-[calc(104*var(--u))] lg:text-[length:calc(96*var(--u))] lg:leading-normal">
               Caitlin Lim
             </span>{" "}
             <span data-solid className="ml-[2cqw] font-hand text-[12cqw] leading-none lg:ml-0 lg:absolute lg:top-[calc(83*var(--u))] lg:left-[calc(598*var(--u))] lg:text-[length:calc(96*var(--u))] lg:leading-normal">
               loves
             </span>{" "}
-            <span data-solid className="block lg:absolute lg:inset-x-0 lg:top-[calc(165*var(--u))] lg:text-center">
+            <span data-solid className="block lg:absolute lg:top-[calc(165*var(--u))] lg:left-[calc(104*var(--u))]">
               <span
                 key={love.word}
-                className={`animate-word-in block font-display text-[14.2cqw] leading-[1.2] whitespace-nowrap uppercase lg:text-[length:calc(215*var(--u))] lg:leading-[calc(234*var(--u))] ${love.wordClass}`}
+                className={`animate-word-in block font-display text-[length:calc((100cqw-2rem)/6.065)] leading-[1.2] whitespace-nowrap uppercase lg:text-[length:calc(215*var(--u))] lg:leading-[calc(234*var(--u))] ${love.wordClass}`}
               >
                 {love.word}
               </span>
