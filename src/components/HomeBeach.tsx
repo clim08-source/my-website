@@ -1,5 +1,6 @@
 import Link from "next/link";
 import DemoLoop from "@/components/DemoLoop";
+import { BUTTON, FILLED_ACCENT, FILLED_NAVY, OUTLINE } from "@/components/button";
 import { EMAIL, LINKEDIN_URL } from "@/components/SiteFooter";
 
 const DEMO = [
@@ -14,8 +15,6 @@ const DEMO = [
   { label: "result", text: "Third Place at the UW designathon." },
 ];
 
-const BUTTON =
-  "inline-flex h-12 items-center border border-ink px-6 text-[16px] transition-colors lg:h-[calc(56*var(--u))] lg:px-[calc(32*var(--u))] lg:text-[length:max(calc(18*var(--u)),14px)]";
 const LINK = "underline decoration-2 underline-offset-4 hover:decoration-4";
 
 /**
@@ -115,7 +114,7 @@ export default function HomeBeach() {
               <div className="flex flex-wrap gap-3">
                 <Link
                   href="/projects#boxtalgia"
-                  className={`${BUTTON} bg-(--accent) text-(--on-accent) hover:bg-black hover:text-mist`}
+                  className={`${BUTTON} ${FILLED_ACCENT}`}
                 >
                   case study
                 </Link>
@@ -123,7 +122,7 @@ export default function HomeBeach() {
                   href="https://boxtalgia.vercel.app"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`${BUTTON} hover:bg-white`}
+                  className={`${BUTTON} ${OUTLINE}`}
                 >
                   try it live
                 </a>
@@ -148,7 +147,7 @@ export default function HomeBeach() {
           <div className="mt-6 flex flex-wrap gap-3 lg:mt-[calc(28*var(--u))]">
             <a
               href={`mailto:${EMAIL}`}
-              className={`${BUTTON} bg-navy text-mist hover:bg-black`}
+              className={`${BUTTON} ${FILLED_NAVY}`}
             >
               email me
             </a>
@@ -156,7 +155,7 @@ export default function HomeBeach() {
               href={LINKEDIN_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${BUTTON} hover:bg-white`}
+              className={`${BUTTON} ${OUTLINE}`}
             >
               linkedin
             </a>

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, type CSSProperties, type ReactNode } from "react";
 import SiteNav from "@/components/SiteNav";
+import { BUTTON, FILLED_ACCENT, OUTLINE } from "@/components/button";
 import { PROJECTS } from "@/data/projects";
 
 type Love = {
@@ -13,9 +14,7 @@ type Love = {
   word: string;
   /** Colour, tracking and nudge (design px from centre) of the big word. */
   wordClass: string;
-  /** Colours of the button while selected. */
-  buttonClass: string;
-  /** The same pair as CSS colours, for buttons further down the page. */
+  /** Colours of the selected button, and of buttons further down the page. */
   accent: string;
   onAccent: string;
   /** Featured project: a slug from src/data/projects.ts. */
@@ -27,7 +26,6 @@ const LOVES: Love[] = [
     button: "numbers",
     word: "numbers",
     wordClass: "text-navy tracking-[0.06em]",
-    buttonClass: "bg-navy text-mist",
     accent: "var(--color-navy)",
     onAccent: "var(--color-mist)",
     slug: "pwhl-vs-nhl",
@@ -36,7 +34,6 @@ const LOVES: Love[] = [
     button: "design",
     word: "designing",
     wordClass: "text-forest lg:pl-[calc(28*var(--u))]",
-    buttonClass: "bg-forest text-mist",
     accent: "var(--color-forest)",
     onAccent: "var(--color-mist)",
     slug: "boxtalgia",
@@ -45,7 +42,6 @@ const LOVES: Love[] = [
     button: "creating",
     word: "creating",
     wordClass: "text-rose tracking-[0.06em]",
-    buttonClass: "bg-rose text-black",
     accent: "var(--color-rose)",
     onAccent: "black",
     slug: "uw-hiring-radar",
@@ -117,7 +113,7 @@ export default function HomeHero({ children }: { children?: ReactNode }) {
             <div
               role="group"
               aria-label="What Caitlin loves"
-              className="mt-4 flex gap-3 lg:mt-[calc(19*var(--u))] lg:gap-[calc(43*var(--u))]"
+              className="mt-4 flex gap-3 lg:mt-[calc(19*var(--u))] lg:gap-[calc(16*var(--u))]"
             >
               {LOVES.map((l, i) => (
                 <button
@@ -125,8 +121,8 @@ export default function HomeHero({ children }: { children?: ReactNode }) {
                   type="button"
                   aria-pressed={i === selected}
                   onClick={() => setSelected(i)}
-                  className={`h-11 flex-1 cursor-pointer border border-ink text-[16px] transition-colors lg:h-[calc(56*var(--u))] lg:w-[calc(133*var(--u))] lg:flex-none lg:text-[length:max(calc(18*var(--u)),13px)] ${
-                    i === selected ? l.buttonClass : "bg-mist hover:bg-white"
+                  className={`${BUTTON} max-lg:flex-1 max-lg:px-2 ${
+                    i === selected ? FILLED_ACCENT : OUTLINE
                   }`}
                 >
                   {l.button}
@@ -137,26 +133,34 @@ export default function HomeHero({ children }: { children?: ReactNode }) {
 
           <Link
             href={`/projects#${love.slug}`}
-            className="group mt-8 block lg:absolute lg:top-[calc(450*var(--u))] lg:left-[calc(722*var(--u))] lg:mt-0 lg:w-[calc(700*var(--u))]"
+            className="group mt-8 block border border-ink bg-paper p-3 shadow-card transition-transform duration-200 hover:-translate-y-1 lg:absolute lg:top-[calc(424*var(--u))] lg:left-[calc(708*var(--u))] lg:mt-0 lg:w-[calc(700*var(--u))] lg:p-[calc(20*var(--u))]"
           >
             {/* All three stay mounted so switching never waits on a download. */}
-            <span className="relative block aspect-[700/469] overflow-hidden bg-white">
+            <span className="relative block aspect-[660/447] overflow-hidden">
               {FEATURED.map((c, i) => (
-                <Image
+                <span
                   key={c.image}
-                  src={c.image}
-                  alt={i === selected ? c.alt : ""}
                   aria-hidden={i !== selected}
-                  fill
-                  loading="eager"
-                  sizes="(min-width: 1024px) 47vw, 100vw"
-                  className={`object-cover transition-opacity duration-300 ${c.position ?? ""} ${
+                  className={`absolute inset-0 transition-opacity duration-300 ${
                     i === selected ? "opacity-100" : "opacity-0"
                   }`}
-                />
+                >
+                  {LOVES[i].slug === "pwhl-vs-nhl" ? (
+                    <ShotMaps alt={c.alt} />
+                  ) : (
+                    <Image
+                      src={c.image}
+                      alt={c.alt}
+                      fill
+                      loading="eager"
+                      sizes="(min-width: 1024px) 44vw, 100vw"
+                      className={`object-cover ${c.position ?? ""}`}
+                    />
+                  )}
+                </span>
               ))}
             </span>
-            <span className="mt-2 flex items-start justify-between gap-4 text-[14px] leading-normal lg:mt-[calc(13*var(--u))] lg:text-[length:max(calc(16*var(--u)),12px)]">
+            <span className="mt-3 flex items-start justify-between gap-4 border-t border-ink/20 pt-3 text-[14px] leading-normal lg:mt-[calc(16*var(--u))] lg:pt-[calc(12*var(--u))] lg:text-[length:max(calc(16*var(--u)),12px)]">
               <span className="font-display decoration-2 underline-offset-4 group-hover:underline">
                 {card.question}
               </span>
@@ -167,5 +171,33 @@ export default function HomeHero({ children }: { children?: ReactNode }) {
       </section>
       {children}
     </div>
+  );
+}
+
+/**
+ * The PWHL chart set into the card: its title is real text, and multiply
+ * drops the image's white background so the chart sits on the card itself.
+ */
+function ShotMaps({ alt }: { alt: string }) {
+  return (
+    <span className="flex h-full flex-col">
+      <span className="font-display text-[3.6cqw] leading-tight lg:text-[length:calc(22*var(--u))]">
+        Shot locations, PWHL vs NHL
+      </span>
+      <span className="mt-[0.4cqw] mb-[1.6cqw] text-[2.5cqw] leading-tight lg:mt-[calc(3*var(--u))] lg:mb-[calc(10*var(--u))] lg:text-[length:calc(14*var(--u))]">
+        Share of each league’s shots taken from each spot (darkest = 3% or
+        more)
+      </span>
+      <span className="relative block min-h-0 flex-1">
+        <Image
+          src="/home/pwhl-shot-maps.png"
+          alt={alt}
+          fill
+          loading="eager"
+          sizes="(min-width: 1024px) 44vw, 90vw"
+          className="object-contain object-top mix-blend-multiply"
+        />
+      </span>
+    </span>
   );
 }

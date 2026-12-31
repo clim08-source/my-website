@@ -50,7 +50,7 @@ export default function DemoLoop({
   };
 
   return (
-    <div className="relative border border-ink bg-white">
+    <div className="relative border border-ink bg-white shadow-card">
       <video
         ref={videoRef}
         src={src}
@@ -68,7 +68,7 @@ export default function DemoLoop({
         type="button"
         onClick={toggle}
         aria-label={playing ? "Pause demo" : "Play demo"}
-        className="block h-11 w-full cursor-pointer border-t border-ink lg:absolute lg:right-3 lg:bottom-3 lg:w-auto lg:border bg-mist px-4 text-[14px] transition-colors hover:bg-white"
+        className="block h-11 w-full cursor-pointer border-t border-ink lg:absolute lg:right-3 lg:bottom-3 lg:w-auto lg:border bg-paper px-4 text-[14px] transition-colors hover:bg-white"
       >
         {playing ? "pause" : "play"}
       </button>

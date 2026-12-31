@@ -4,6 +4,7 @@ import Image from "next/image";
 import Hikers from "@/components/Hikers";
 import SiteFooter, { EMAIL } from "@/components/SiteFooter";
 import SiteNav from "@/components/SiteNav";
+import { BUTTON, OUTLINE } from "@/components/button";
 
 export const metadata: Metadata = { title: "About me — Caitlin" };
 export const viewport: Viewport = { themeColor: "#c6aaa3" };
@@ -25,7 +26,7 @@ export default function Page() {
       >
         <div className="relative bg-rose pt-20 pb-4 text-ink lg:h-[calc(300*var(--u))] lg:p-0">
           {/* The nav keeps the size it has on every other page. */}
-          <SiteNav className="text-ink [--u:calc(100cqw/1512)]" />
+          <SiteNav logoClassName="text-logo" className="text-ink [--u:calc(100cqw/1512)]" />
           <h1 className="text-center font-display text-[14.2cqw] leading-[1.2] lg:absolute lg:inset-x-0 lg:bottom-[calc(36*var(--u))] lg:text-[length:calc(140*var(--u))] lg:leading-[calc(152*var(--u))]">
             ABOUT ME
           </h1>
@@ -45,7 +46,7 @@ export default function Page() {
             <button
               type="button"
               popoverTarget="resume-note"
-              className="flex h-11 shrink-0 cursor-pointer items-center border border-ink bg-mist px-5 text-[16px] transition-colors hover:bg-white lg:px-7"
+              className={`${BUTTON} ${OUTLINE}`}
             >
               resume
             </button>

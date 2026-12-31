@@ -15,8 +15,11 @@ export const NAV_LINK =
 /** Logo and page links, laid over the top of every page's canvas. */
 export default function SiteNav({
   className = "text-black",
+  logoClassName = "text-logo-deep",
 }: {
   className?: string;
+  /** Use "text-logo" on a coloured header. */
+  logoClassName?: string;
 }) {
   return (
     <header
@@ -25,7 +28,7 @@ export default function SiteNav({
       <Link
         href="/"
         aria-label="Caitlin Lim — home"
-        className="block shrink-0 font-hand text-[56px] leading-none text-logo [-webkit-text-stroke:0.045em_currentColor] [paint-order:stroke_fill] transition-transform duration-200 hover:-rotate-3 hover:scale-105 lg:-mt-[calc(8*var(--u))] lg:text-[length:calc(88*var(--u))]"
+        className={`${logoClassName} block shrink-0 font-hand text-[56px] leading-none [-webkit-text-stroke:0.045em_currentColor] [paint-order:stroke_fill] transition-transform duration-200 hover:-rotate-3 hover:scale-105 lg:-mt-[calc(8*var(--u))] lg:text-[length:calc(88*var(--u))]`}
       >
         CL
       </Link>
