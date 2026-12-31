@@ -1,8 +1,6 @@
-import type { Metadata } from "next";
-import ComingSoon from "@/components/ComingSoon";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = { title: "Resume — Coming soon" };
-
+/** The resume button on the about page says how to get one. */
 export default function Page() {
-  return <ComingSoon section="Resume" />;
+  redirect("/about");
 }
