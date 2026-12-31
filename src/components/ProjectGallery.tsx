@@ -181,7 +181,7 @@ const CARD_CLASS =
 const cardPosition = (n: number) =>
   ({
     "--x": n % 2 === 0 ? 774.67 : 37.33,
-    "--y": 443 + n * 403,
+    "--y": 361 + n * 403,
   }) as React.CSSProperties;
 
 /** Cover image with the question it answers and how underneath. */
@@ -193,12 +193,12 @@ function CardFace({ card }: { card: ProjectCard }) {
           src={card.image}
           alt={card.alt}
           fill
-          sizes="(min-width: 1024px) 47vw, 100vw"
+          sizes="(min-width: 1024px) 560px, 100vw"
           className={`object-cover ${card.position ?? ""}`}
         />
       </span>
       <span
-        className={`mt-2 flex items-start justify-between gap-4 text-[14px] leading-normal lg:mt-[calc(15*var(--u))] lg:text-[length:max(calc(16*var(--u)),12px)] ${
+        className={`mt-2 flex items-start justify-between gap-4 text-[14px] leading-normal lg:text-[15px] ${
           card.onDark ? "text-mist" : "text-black"
         }`}
       >
