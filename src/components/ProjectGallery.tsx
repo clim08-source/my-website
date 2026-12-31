@@ -16,14 +16,6 @@ const FRAME_COLORS = [
   "var(--color-rose)",
 ];
 
-/** Tile for what's being built right now: nothing to open yet. */
-const WORK_IN_PROGRESS: ProjectCard = {
-  question: "work in progress",
-  method: "work in progress",
-  image: "/projects/covers/wip.png",
-  alt: "Three caped heroes seen from behind, with the title Dispatch across them",
-};
-
 /**
  * Which popup is open lives in the URL hash (/projects#homebuddy), so other
  * pages can link straight to a project and the link can be shared.
@@ -103,18 +95,13 @@ export default function ProjectGallery({
         ref={listRef}
         className="relative flex flex-col gap-10 px-4 pt-10 lg:static lg:block lg:p-0"
       >
-        <li className={CARD_CLASS} style={cardPosition(0)}>
-          <div className="scroll-reveal">
-            <CardFace card={WORK_IN_PROGRESS} />
-          </div>
-        </li>
         {projects.filter((p) => p.card).map(
           (p, i) =>
             p.card && (
               <li
                 key={p.slug}
                 className={CARD_CLASS}
-                style={cardPosition(i + 1)}
+                style={cardPosition(i)}
               >
                 <div className="scroll-reveal">
                   <button
@@ -124,7 +111,7 @@ export default function ProjectGallery({
                     onClick={() => setHash(p.slug)}
                     className="group block w-full cursor-pointer text-left transition-transform duration-200 hover:-translate-y-1"
                   >
-                    <CardFace card={p.card} />
+                    <CardFace card={p.card} onDark={i >= FIRST_DARK_CARD} />
                   </button>
                 </div>
               </li>
@@ -173,6 +160,9 @@ export default function ProjectGallery({
 const CARD_CLASS =
   "lg:absolute lg:top-[calc(var(--y)*var(--u))] lg:left-[calc(var(--x)*var(--u))] lg:w-[calc(700*var(--u))]";
 
+/** From this card down, captions sit on the dark part of the background. */
+const FIRST_DARK_CARD = 2;
+
 /**
  * Slot for the nth card, in design px: right, left, right… with each card the
  * same step below the last. The 700-wide cards leave equal thirds of the
@@ -185,7 +175,7 @@ const cardPosition = (n: number) =>
   }) as React.CSSProperties;
 
 /** Cover image with the question it answers and how underneath. */
-function CardFace({ card }: { card: ProjectCard }) {
+function CardFace({ card, onDark }: { card: ProjectCard; onDark: boolean }) {
   return (
     <>
       <span className="relative block aspect-[700/469] overflow-hidden bg-white">
@@ -199,7 +189,7 @@ function CardFace({ card }: { card: ProjectCard }) {
       </span>
       <span
         className={`mt-2 flex items-start justify-between gap-4 text-[14px] leading-normal lg:text-[15px] ${
-          card.onDark ? "text-mist" : "text-black"
+          onDark ? "text-mist" : "text-black"
         }`}
       >
         <span className="font-display decoration-2 underline-offset-4 group-hover:underline">
@@ -305,16 +295,22 @@ function TechIcons({ tech, label }: { tech: Project["tech"]; label: string }) {
         <li
           key={t.name}
           title={t.name}
-          className="flex size-11 items-center justify-center bg-white shadow-[0_1px_2px_rgba(0,0,0,0.08),0_3px_8px_rgba(0,0,0,0.08)] ring-1 ring-black/5"
+          className={`flex h-11 items-center justify-center bg-white shadow-[0_1px_2px_rgba(0,0,0,0.08),0_3px_8px_rgba(0,0,0,0.08)] ring-1 ring-black/5 ${
+            t.icon ? "w-11" : "px-3 text-[15px]"
+          }`}
         >
-          <Image
-            src={t.icon}
-            alt={t.name}
-            width={26}
-            height={26}
-            className="size-[26px] object-contain"
-            unoptimized
-          />
+          {t.icon ? (
+            <Image
+              src={t.icon}
+              alt={t.name}
+              width={26}
+              height={26}
+              className="size-[26px] object-contain"
+              unoptimized
+            />
+          ) : (
+            t.name
+          )}
         </li>
       ))}
     </ul>
