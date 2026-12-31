@@ -8,8 +8,6 @@ export type ProjectCard = {
   alt: string;
   /** Tailwind object-position class, when the centre crop isn't right. */
   position?: string;
-  /** The caption sits on the dark part of the background. */
-  onDark?: boolean;
 };
 
 export type Project = {
@@ -58,6 +56,7 @@ export type Project = {
    * the file exists, so it's safe to list it before the video is added.
    */
   video?: string;
+  /** Shown as logo tiles; an empty icon shows the name instead. */
   tech: { name: string; icon: string }[];
   links: { label: string; href: string }[];
 };
@@ -66,6 +65,117 @@ export type Project = {
  * In reading order down the projects page, alternating right and left.
  */
 export const PROJECTS: Project[] = [
+  {
+    slug: "homebuddy",
+    card: {
+      question: "how can we help seniors age at home?",
+      method: "wie hackathon winner",
+      image: "/projects/covers/homebuddy.png",
+      alt: "HomeBuddy voice assistant greeting a patient",
+    },
+    title: "HomeBuddy",
+    summary:
+      "A daily voice check-in that helps seniors age at home instead of in a care facility.",
+    description: [
+      "HomeBuddy brings the reassurance of a nursing home’s daily check-in to older adults living at home. Health problems like missed meals, dehydration and skipped medications build slowly, and often nobody notices until they end in an emergency room visit. My team built it for the PointClickCare Challenge at the Women in Engineering (WiE) Hackathon 2026 at the University of Waterloo, where it won.",
+      "The older adult taps one big button and Rosie, an AI voice companion, starts a friendly conversation about sleep, meals, drinks, pain, mood, falls and medications, followed by any questions their doctor has added. Nothing needs to be typed. At the end they can ask their care team a question, and Rosie brings back the answer on the next call.",
+      "After each call the day is marked green, yellow or red. The AI doesn’t choose the colour: it only reports what was said, and a fixed set of rules decides, so the same answers always give the same result and every flag can explain why it was raised. A yellow that keeps coming back turns red, and urgent words like “I fell” alert the care team and family straight away.",
+      "Doctors see every patient on a dashboard, red first, and record how each alert was handled. Family members get a read-only view of today’s colour, the latest summary and each alert’s progress.",
+      "Built with React, TypeScript and Tailwind CSS on TanStack Start, with Gemini Live for the voice call, Gemini Flash to turn each transcript into answers, and Supabase for the database and sign-in. Designed in Figma with large text and high contrast for older eyes. It is a hackathon prototype, not a medical device.",
+    ],
+    image: "/home/project-homebuddy.png",
+    alt: "HomeBuddy voice assistant interface greeting a patient",
+    video: "/projects/homebuddy.mp4",
+    award: { title: "Winner", event: "WiE Hackathon" },
+    figures: [
+      {
+        src: "/projects/homebuddy-care.png",
+        alt: "HomeBuddy doctor’s dashboard listing patients by colour, with open alerts below",
+        width: 1504,
+        height: 1600,
+      },
+      {
+        src: "/projects/homebuddy-family.png",
+        alt: "HomeBuddy family view showing a patient who needs attention and the care team’s follow-up",
+        width: 1600,
+        height: 1112,
+      },
+    ],
+    tech: [
+      { name: "React", icon: "/home/react.svg" },
+      { name: "TypeScript", icon: "/home/typescript.svg" },
+      { name: "Gemini Live API", icon: "/home/gemini.svg" },
+      { name: "Supabase", icon: "/home/supabase.svg" },
+      { name: "Figma", icon: "/home/figma.svg" },
+    ],
+    links: [
+      {
+        label: "Live site",
+        href: "https://codebase-launchpad-studio.lovable.app/",
+      },
+      { label: "GitHub", href: "https://github.com/winnie-c8/homeBuddy" },
+    ],
+  },
+  {
+    slug: "haptic-navigation",
+    card: {
+      question: "can you find your way by touch alone?",
+      method: "published research paper",
+      image: "/projects/covers/haptic-navigation.png",
+      alt: "Labelled drawing of the device: a motor in a wristband on each wrist, wired to a microcontroller and batteries on the upper arm, which connects to a phone app",
+    },
+    title: "Haptic Navigation",
+    summary:
+      "A pair of vibrating wristbands that give walking directions by touch, for people with visual impairments.",
+    description: [
+      "Phone directions ask you to look at a screen or listen through headphones, and both take attention away from the street. That matters most for people with visual impairments. I designed and built a wearable that gives directions by touch instead: a wristband on each arm, where a buzz on the left means turn left and a buzz on the right means turn right.",
+      "When Google Maps sends a turn notification, an Android app reads it, picks out “left” or “right”, and sends it over Bluetooth to an ESP32 microcontroller worn on the upper arm, which runs the motor on that wrist. Using Maps for the directions keeps the device itself simple and inexpensive.",
+      "I wired the circuit, wrote the ESP32 code in C++, and made the app in Kotlin by combining and modifying two open-source projects, Simple Bluetooth Terminal and Notification Forwarder, with Claude helping to debug it and restyle the interface.",
+      "The paper is a research protocol: it reviews earlier haptic devices, documents the prototype, and sets out how to test it. The first phase measures accuracy and delay on walks of about 100, 300 and 500 metres, and the second rates ease of use, comfort and perceived success. The next version would replace the wires and breadboards with something wireless and pocket-sized.",
+      "Published in the Future Science Leaders 2026 eSTEAMed Journal as “Investigating the Efficacy of Haptic Sensations in Assisting Navigation for Visually Impaired Individuals: A Plausibility Protocol.”",
+    ],
+    image: "/projects/haptic-navigation.png",
+    alt: "Labelled drawing of the device on a model: a motor in a wristband on each wrist, wired to a microcontroller and batteries on the upper arm, which connects to a phone app that receives direction notifications",
+    figures: [
+      {
+        src: "/projects/haptic-navigation-prototype.png",
+        alt: "Early prototype on a table: an ESP32 on two breadboards, wired to a battery pack and two coin motors",
+        width: 381,
+        height: 236,
+      },
+      {
+        src: "/projects/haptic-navigation-circuit.png",
+        alt: "Circuit diagram of the ESP32, two vibration motors and three AAA batteries",
+        width: 512,
+        height: 414,
+      },
+      {
+        src: "/projects/haptic-navigation-system.png",
+        alt: "System diagram: Google Maps sends a notification, the Android app reads left or right from it and signals the ESP32 over Bluetooth, and the ESP32 runs the matching motor",
+        width: 512,
+        height: 439,
+      },
+      {
+        src: "/projects/haptic-navigation-code.png",
+        alt: "Flowchart of the ESP32 code: it reads a character and turns on the right motor, turns on the left motor, or turns both off",
+        width: 512,
+        height: 328,
+      },
+    ],
+    tech: [
+      { name: "ESP32", icon: "" },
+      { name: "Arduino", icon: "" },
+      { name: "C++", icon: "" },
+      { name: "Kotlin", icon: "" },
+      { name: "Claude", icon: "/home/claude.svg" },
+    ],
+    links: [
+      {
+        label: "Read the paper",
+        href: "https://futurescienceleaders.com/blog/2026/06/investigating-the-efficacy-of-haptic-sensations-in-assisting-navigation-for-visually-impaired-individuals-a-plausibility-protocol/",
+      },
+    ],
+  },
   {
     slug: "pwhl-vs-nhl",
     card: {
@@ -128,7 +238,6 @@ export const PROJECTS: Project[] = [
       method: "uw designathon winner",
       image: "/projects/covers/boxtalgia.png",
       alt: "Boxtalgia home page: “Nostalgia in a box” drawn on the side of a box",
-      onDark: true,
     },
     title: "Boxtalgia",
     summary: "Personalized nostalgia kits for people far from home.",
@@ -229,7 +338,6 @@ export const PROJECTS: Project[] = [
       image: "/projects/covers/uw-hiring-radar.png",
       alt: "UW Hiring Radar showing a live feed of open club and design team applications",
       position: "object-top",
-      onDark: true,
     },
     title: "UW Hiring Radar",
     summary:
@@ -260,65 +368,12 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    slug: "homebuddy",
-    card: {
-      question: "how can we help seniors age at home?",
-      method: "full-stack web app",
-      image: "/projects/covers/homebuddy.png",
-      alt: "HomeBuddy voice assistant greeting a patient",
-      onDark: true,
-    },
-    title: "HomeBuddy",
-    summary:
-      "A daily voice check-in that helps seniors age at home instead of in a care facility.",
-    description: [
-      "HomeBuddy brings the reassurance of a nursing home’s daily check-in to older adults living at home. Health problems like missed meals, dehydration and skipped medications build slowly, and often nobody notices until they end in an emergency room visit. My team built it for the PointClickCare Challenge at the Women in Engineering (WiE) Hackathon 2026 at the University of Waterloo, where it won.",
-      "The older adult taps one big button and Rosie, an AI voice companion, starts a friendly conversation about sleep, meals, drinks, pain, mood, falls and medications, followed by any questions their doctor has added. Nothing needs to be typed. At the end they can ask their care team a question, and Rosie brings back the answer on the next call.",
-      "After each call the day is marked green, yellow or red. The AI doesn’t choose the colour: it only reports what was said, and a fixed set of rules decides, so the same answers always give the same result and every flag can explain why it was raised. A yellow that keeps coming back turns red, and urgent words like “I fell” alert the care team and family straight away.",
-      "Doctors see every patient on a dashboard, red first, and record how each alert was handled. Family members get a read-only view of today’s colour, the latest summary and each alert’s progress.",
-      "Built with React, TypeScript and Tailwind CSS on TanStack Start, with Gemini Live for the voice call, Gemini Flash to turn each transcript into answers, and Supabase for the database and sign-in. Designed in Figma with large text and high contrast for older eyes. It is a hackathon prototype, not a medical device.",
-    ],
-    image: "/home/project-homebuddy.png",
-    alt: "HomeBuddy voice assistant interface greeting a patient",
-    video: "/projects/homebuddy.mp4",
-    award: { title: "Winner", event: "WiE Hackathon" },
-    figures: [
-      {
-        src: "/projects/homebuddy-care.png",
-        alt: "HomeBuddy doctor’s dashboard listing patients by colour, with open alerts below",
-        width: 1504,
-        height: 1600,
-      },
-      {
-        src: "/projects/homebuddy-family.png",
-        alt: "HomeBuddy family view showing a patient who needs attention and the care team’s follow-up",
-        width: 1600,
-        height: 1112,
-      },
-    ],
-    tech: [
-      { name: "React", icon: "/home/react.svg" },
-      { name: "TypeScript", icon: "/home/typescript.svg" },
-      { name: "Gemini Live API", icon: "/home/gemini.svg" },
-      { name: "Supabase", icon: "/home/supabase.svg" },
-      { name: "Figma", icon: "/home/figma.svg" },
-    ],
-    links: [
-      {
-        label: "Live site",
-        href: "https://codebase-launchpad-studio.lovable.app/",
-      },
-      { label: "GitHub", href: "https://github.com/winnie-c8/homeBuddy" },
-    ],
-  },
-  {
     slug: "wnba-home-court",
     card: {
       question: "how does home court advantage differ between teams?",
       method: "statistical analysis in R",
       image: "/projects/covers/wnba.png",
       alt: "Chart comparing home court advantage for WNBA and NBA teams that share an arena",
-      onDark: true,
     },
     title: "W/NBA Home Court",
     summary:
