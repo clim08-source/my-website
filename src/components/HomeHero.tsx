@@ -109,11 +109,11 @@ export default function HomeHero({ children }: { children?: ReactNode }) {
             </span>
           </h1>
 
-          <div data-solid className="mt-4 lg:absolute lg:top-[calc(795*var(--u))] lg:left-[calc(104*var(--u))] lg:mt-0">
-            <p className="font-display text-[clamp(14px,4.2cqw,24px)] leading-normal lg:text-[length:calc(24*var(--u))]">
+          <div data-solid className="mt-4 lg:absolute lg:top-[calc(822*var(--u))] lg:left-[calc(104*var(--u))] lg:mt-0">
+            <p className="font-display text-[clamp(14px,4.2cqw,24px)] leading-normal lg:text-[length:calc(21.5*var(--u))] lg:leading-[calc(32*var(--u))]">
               systems design engineering @ uWaterloo
             </p>
-            <p className="mt-1 text-[clamp(14px,4.2cqw,24px)] leading-normal lg:mt-[calc(19*var(--u))] lg:text-[length:calc(24*var(--u))]">
+            <p className="mt-1 text-[clamp(14px,4.2cqw,24px)] leading-normal lg:mt-[calc(4*var(--u))] lg:text-[length:calc(24*var(--u))] lg:leading-[calc(26*var(--u))]">
               seeking spring 2027 co-ops
             </p>
             <div

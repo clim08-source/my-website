@@ -25,11 +25,11 @@ const FIGURES: {
   slot: Point;
   perch: Point;
 }[] = [
-  { name: "Climber", src: "/figures/climber.svg", w: 31.9, h: 44, pose: "rotate-15 -scale-x-100", slot: { x: 164, y: 768 }, perch: { x: 300, y: 640 } },
-  { name: "Jumping girl", src: "/figures/jumper.svg", w: 43.6, h: 48.7, slot: { x: 246, y: 770 }, perch: { x: 340, y: 500 } },
-  { name: "Skier", src: "/figures/skier.svg", w: 52, h: 48, slot: { x: 338, y: 770 }, perch: { x: 450, y: 560 } },
-  { name: "Dog", src: "/figures/dog.svg", w: 55.8, h: 33.8, slot: { x: 435, y: 764 }, perch: { x: 490, y: 680 } },
-  { name: "Parent and child", src: "/figures/parent-and-child.svg", w: 37.9, h: 35.5, slot: { x: 526, y: 764 }, perch: { x: 85, y: 620 } },
+  { name: "Climber", src: "/figures/climber.svg", w: 31.9, h: 44, pose: "rotate-15 -scale-x-100", slot: { x: 164, y: 796 }, perch: { x: 300, y: 640 } },
+  { name: "Jumping girl", src: "/figures/jumper.svg", w: 43.6, h: 48.7, slot: { x: 246, y: 798 }, perch: { x: 340, y: 500 } },
+  { name: "Skier", src: "/figures/skier.svg", w: 52, h: 48, slot: { x: 338, y: 798 }, perch: { x: 450, y: 560 } },
+  { name: "Dog", src: "/figures/dog.svg", w: 55.8, h: 33.8, slot: { x: 435, y: 792 }, perch: { x: 490, y: 680 } },
+  { name: "Parent and child", src: "/figures/parent-and-child.svg", w: 37.9, h: 35.5, slot: { x: 526, y: 792 }, perch: { x: 85, y: 620 } },
 ];
 
 /** The triangles in /art/mountains.svg, back to front: peak, then the base. */
@@ -205,7 +205,7 @@ export default function HomeFigures() {
     >
       <div
         data-solid
-        className="pointer-events-auto absolute select-none top-[calc(712*var(--u))] left-[calc(50%-652*var(--u))] h-[calc(68*var(--u))] w-[calc(485*var(--u))] border border-ink bg-paper"
+        className="pointer-events-auto absolute select-none top-[calc(740*var(--u))] left-[calc(50%-652*var(--u))] h-[calc(68*var(--u))] w-[calc(485*var(--u))] border border-ink bg-paper"
       />
       {FIGURES.map((f, i) => {
         const spot = spots[i];
