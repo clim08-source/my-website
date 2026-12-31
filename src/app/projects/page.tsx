@@ -49,7 +49,7 @@ export default function Page() {
 
         <div className="relative bg-navy pt-20 pb-4 lg:h-[calc(300*var(--u))] lg:p-0">
           {/* The nav keeps the size it has on every other page. */}
-          <SiteNav className="text-[#c5c5c5] [--u:calc(100cqw/1512)]" />
+          <SiteNav logoClassName="text-logo" className="text-[#c5c5c5] [--u:calc(100cqw/1512)]" />
           <h1 className="text-center font-display text-[14.2cqw] leading-[1.2] text-[#d1d2d1] lg:absolute lg:inset-x-0 lg:bottom-[calc(36*var(--u))] lg:text-[length:calc(140*var(--u))] lg:leading-[calc(152*var(--u))]">
             PROJECTS
           </h1>

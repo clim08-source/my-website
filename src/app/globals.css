@@ -8,6 +8,12 @@
   --color-sand: #e6d8bd;
   --color-ink: #1e1e1e;
   --color-logo: #ffd16a;
+  /* The logo on pale grey, where the lighter yellow washes out. */
+  --color-logo-deep: #e3a224;
+  /* Cards and outline buttons: the page's mist, a few steps lighter. */
+  --color-paper: #f4f5f2;
+  --shadow-card: 0 1px 2px rgb(19 58 81 / 0.12), 0 14px 32px -6px rgb(19 58 81 / 0.24);
+  --shadow-button: 0 4px 10px -2px rgb(19 58 81 / 0.28);
   --font-sans: var(--font-archivo);
   --font-display: var(--font-archivo-black);
   --font-mono: var(--font-jetbrains-mono);
