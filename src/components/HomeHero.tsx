@@ -89,9 +89,9 @@ export default function HomeHero({ children }: { children?: ReactNode }) {
           className="pointer-events-none absolute top-[calc(100%-613*var(--m))] left-[calc(-151*var(--mx))] block h-[calc(1046*var(--m))] w-[calc(1934*var(--mx))] max-w-none"
         />
 
-        <div className="relative mx-auto flex flex-col px-4 pt-24 pb-10 lg:h-[calc(982*var(--u))] lg:w-[calc(1512*var(--u))] lg:p-0">
-          <SiteNav />
+        <SiteNav />
 
+        <div className="relative mx-auto flex flex-col px-4 pt-24 pb-10 lg:h-[calc(982*var(--u))] lg:w-[calc(1512*var(--u))] lg:p-0">
           <h1>
             <span data-solid className="-ml-[0.0514em] text-[12cqw] leading-none lg:absolute lg:top-[calc(76*var(--u))] lg:left-[calc(104*var(--u))] lg:text-[length:calc(96*var(--u))] lg:leading-normal">
               Caitlin Lim

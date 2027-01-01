@@ -24,10 +24,17 @@ const handwriting = localFont({
   src: "./fonts/myhandwriting.otf",
 });
 
+const title = "Caitlin — Portfolio";
+const description =
+  "Systems Design Engineering @ uWaterloo. Projects, toolkit and more.";
+
+/** Link previews use opengraph-image.jpg, a picture of the home page. */
 export const metadata: Metadata = {
-  title: "Caitlin — Portfolio",
-  description:
-    "Systems Design Engineering @ UWaterloo. Projects, toolkit and more.",
+  metadataBase: new URL("https://limcaitlin.com"),
+  title,
+  description,
+  openGraph: { title, description, siteName: "Caitlin Lim", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

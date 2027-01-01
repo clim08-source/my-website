@@ -12,7 +12,8 @@ export const NAV_TEXT =
 export const NAV_LINK =
   "block py-2 decoration-2 underline-offset-4 hover:underline";
 
-/** Logo and page links, laid over the top of every page's canvas. */
+/** Logo and page links, laid over the top of every page. Sized by .site-nav,
+    so it is identical on all of them. */
 export default function SiteNav({
   className = "text-black",
   logoClassName = "text-logo-deep",
@@ -23,7 +24,7 @@ export default function SiteNav({
 }) {
   return (
     <header
-      className={`absolute inset-x-0 top-0 z-20 flex items-start justify-between pt-4 pr-4 pl-3 lg:pt-[calc(24*var(--u))] lg:pr-[calc(60*var(--u))] lg:pl-[calc(34*var(--u))] ${className}`}
+      className={`site-nav absolute inset-x-0 top-0 z-20 flex items-start justify-between px-4 pt-4 lg:pt-[calc(24*var(--u))] lg:px-[calc(47*var(--u))] ${className}`}
     >
       <Link
         href="/"

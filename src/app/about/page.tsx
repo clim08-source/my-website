@@ -15,6 +15,23 @@ function Em({ children }: { children: string }) {
   return <em className={archivoItalic.className}>{children}</em>;
 }
 
+/** A maple leaf of straight edges, in a 24×24 box. */
+const LEAF =
+  "M12 0L14.6 5.2L14.1 9L20 5.4L19.6 8.8L23.6 10.4L17.2 15.8L18.2 18.8L12.7 17.6L12.7 24L11.3 24L11.3 17.6L5.8 18.8L6.8 15.8L0.4 10.4L4.4 8.8L4 5.4L9.9 9L9.4 5.2Z";
+
+/**
+ * Faint leaves falling down the header, turning as they drop: a swaying trail
+ * on each side and a few around the title.
+ * [x %, y %, size in px, rotation in degrees, opacity]
+ */
+const LEAVES = [
+  [14, 4, 16, -25, 0.3], [18, 19, 19, 0, 0.35], [19, 37, 21, 30, 0.4],
+  [15, 54, 20, 65, 0.4], [9, 68, 22, 100, 0.45], [6, 85, 18, 140, 0.35],
+  [34, 7, 17, -15, 0.3], [41, 16, 19, 20, 0.35], [36, 76, 20, 75, 0.4], [44, 86, 17, 120, 0.3],
+  [64, 5, 18, -30, 0.35], [62, 82, 20, 95, 0.4], [70, 74, 17, 45, 0.3],
+  [84, 30, 17, -10, 0.3], [89, 44, 21, 25, 0.4], [88, 62, 20, 60, 0.4], [82, 79, 22, 105, 0.45], [95, 80, 16, 150, 0.3],
+];
+
 export default function Page() {
   return (
     <div className="flex flex-1 flex-col bg-mist">
@@ -24,10 +41,16 @@ export default function Page() {
         id="main"
         className="page-canvas @container relative isolate overflow-clip bg-mist text-black"
       >
-        <div className="relative bg-rose pt-20 pb-4 text-ink lg:h-[calc(300*var(--u))] lg:p-0">
-          {/* The nav keeps the size it has on every other page. */}
-          <SiteNav logoClassName="text-logo" className="text-ink [--u:calc(100cqw/1512)]" />
-          <h1 className="text-center font-display text-[14.2cqw] leading-[1.2] lg:absolute lg:inset-x-0 lg:bottom-[calc(36*var(--u))] lg:text-[length:calc(140*var(--u))] lg:leading-[calc(152*var(--u))]">
+        <div className="relative bg-rose flex h-[calc(172px+11cqw)] items-center justify-center text-ink lg:h-[calc(390*var(--u))]">
+          <svg aria-hidden className="pointer-events-none absolute inset-0 size-full">
+            {LEAVES.map(([x, y, size, turn, opacity]) => (
+              <svg key={`${x} ${y}`} x={`${x}%`} y={`${y}%`} width={size} height={size} viewBox="0 0 24 24" overflow="visible">
+                <path d={LEAF} transform={`rotate(${turn} 12 12)`} fill="#7c2f2b" opacity={opacity} />
+              </svg>
+            ))}
+          </svg>
+          <SiteNav logoClassName="text-logo" className="text-ink" />
+          <h1 className="relative font-display text-[14.2cqw] leading-[1.2] whitespace-nowrap lg:text-[length:calc(142*var(--u))]">
             ABOUT ME
           </h1>
         </div>
@@ -41,7 +64,7 @@ export default function Page() {
               id="intro"
               className="font-hand text-[clamp(34px,10cqw,56px)] leading-none lg:text-[length:calc(64*var(--u))]"
             >
-              Hi, My name is Caitlin!
+              Hi, my name is Caitlin!
             </h2>
             <button
               type="button"
@@ -149,7 +172,7 @@ export default function Page() {
               className="h-auto w-full"
             />
             <figcaption className="mt-3 font-hand text-[24px] leading-none lg:text-[length:max(calc(32*var(--u)),20px)]">
-              This website was designed by this specific picture I took of False
+              This website was inspired by this specific picture I took of False
               Creek in Vancouver last summer!
             </figcaption>
             {/* eslint-disable-next-line @next/next/no-img-element -- hand-drawn SVG arrow */}
