@@ -312,3 +312,31 @@ body:has(dialog[open]) {
     animation: none;
   }
 }
+
+/* The hiker on the experience page walks the trail as you scroll. Without
+   scroll-driven animation, or with reduced motion, they wait partway down. */
+.trail-walker {
+  offset-rotate: 0deg;
+  offset-anchor: 0 0;
+  transform-box: view-box;
+  transform-origin: 0 0;
+  offset-distance: 20%;
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .trail-walker {
+      animation: walk-trail linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@keyframes walk-trail {
+  from {
+    offset-distance: 9%;
+  }
+  to {
+    offset-distance: 94%;
+  }
+}
