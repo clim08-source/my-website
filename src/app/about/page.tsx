@@ -157,7 +157,7 @@ export default function Page() {
             id="hikers"
             className="px-4 font-display text-[24px] leading-tight lg:absolute lg:top-[calc(100*var(--u))] lg:left-[31.6%] lg:w-[calc(560*var(--u))] lg:p-0 lg:text-[length:calc(36*var(--u))]"
           >
-            Click a hiker to see what I’ve been up to at Waterloo!
+            Click a hiker to get to know me!
           </h2>
 
           <Hikers />

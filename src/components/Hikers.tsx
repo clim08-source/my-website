@@ -28,7 +28,7 @@ type Hiker = {
 const HIKERS: Hiker[] = [
   {
     name: "Climber",
-    says: "Mechanical Subteam Member for Electrium Mobility Design Team",
+    says: "Ask me about my pickleball skills. Actually, don’t.",
     art: [{ src: "/about/climber.svg", w: 58, h: 90 }],
     w: 58,
     h: 90,
@@ -42,7 +42,7 @@ const HIKERS: Hiker[] = [
   },
   {
     name: "Hiker with a backpack",
-    says: "University of Waterloo Analytics Group for Games and Sports",
+    says: "Go Canucks! Yes, I’m okay. Thanks for asking.",
     art: [{ src: "/about/hiker.svg", w: 50, h: 79 }],
     w: 50,
     h: 79,
@@ -84,7 +84,7 @@ const HIKERS: Hiker[] = [
   },
   {
     name: "Climber near the peak",
-    says: "Crisis Moderator at University of Toronto Model United Nations",
+    says: "This is nice, but have you seen Vancouver?",
     art: [{ src: "/about/climber-2.svg", w: 47, h: 54, className: "rotate-[-19.35deg]" }],
     w: 47,
     h: 54,
@@ -98,7 +98,7 @@ const HIKERS: Hiker[] = [
   },
   {
     name: "Dog",
-    says: "More is coming, don’t worry!",
+    says: "Everyone watches women’s sports!!",
     art: [
       {
         src: "/about/dog.svg",
@@ -119,7 +119,7 @@ const HIKERS: Hiker[] = [
   },
 ];
 
-/** The hikers on the about page: click one and it says what it's been up to. */
+/** The hikers on the about page: click one and it says something about me. */
 export default function Hikers() {
   const [talking, setTalking] = useState<number | null>(null);
 
@@ -173,7 +173,7 @@ export default function Hikers() {
             >
               <button
                 type="button"
-                aria-label={`${h.name}: what have you been up to?`}
+                aria-label={`${h.name}: say something`}
                 aria-expanded={open}
                 onClick={() => setTalking(open ? null : i)}
                 className="absolute bottom-0 left-0 flex min-h-11 min-w-11 -translate-x-1/2 cursor-pointer items-end justify-center"
