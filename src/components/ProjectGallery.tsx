@@ -9,11 +9,35 @@ type CaseStudy = NonNullable<Project["caseStudy"]>;
 /** A project plus whether its demo video file is actually there yet. */
 export type GalleryProject = Project & { hasVideo: boolean };
 
-/** Popup frame colours, cycled through in project order. */
-const FRAME_COLORS = [
-  "var(--color-navy)",
-  "var(--color-forest)",
-  "var(--color-rose)",
+/**
+ * The popup's chestnut frame: four flat planks, mitred at the corners, each a
+ * slightly different brown. --f is the plank width.
+ */
+const PLANKS = [
+  {
+    side: "top",
+    className: "inset-x-0 top-0 h-(--f) bg-[#4d2f25]",
+    clipPath: "polygon(0 0, 100% 0, calc(100% - var(--f)) 100%, var(--f) 100%)",
+    grain: "url(/art/wood-grain.svg) 0 0 / auto 100% repeat-x",
+  },
+  {
+    side: "right",
+    className: "inset-y-0 right-0 w-(--f) bg-[#442920]",
+    clipPath: "polygon(100% 0, 100% 100%, 0 calc(100% - var(--f)), 0 var(--f))",
+    grain: "url(/art/wood-grain-upright.svg) 0 35vh / 100% auto repeat-y",
+  },
+  {
+    side: "bottom",
+    className: "inset-x-0 bottom-0 h-(--f) bg-[#4d2f25]",
+    clipPath: "polygon(var(--f) 0, calc(100% - var(--f)) 0, 100% 100%, 0 100%)",
+    grain: "url(/art/wood-grain.svg) 40vw 0 / auto 100% repeat-x",
+  },
+  {
+    side: "left",
+    className: "inset-y-0 left-0 w-(--f) bg-[#442920]",
+    clipPath: "polygon(0 0, 100% var(--f), 100% calc(100% - var(--f)), 0 100%)",
+    grain: "url(/art/wood-grain-upright.svg) 0 0 / 100% auto repeat-y",
+  },
 ];
 
 /**
@@ -111,7 +135,11 @@ export default function ProjectGallery({
                     onClick={() => setHash(p.slug)}
                     className="group block w-full cursor-pointer text-left transition-transform duration-200 hover:-translate-y-1"
                   >
-                    <CardFace card={p.card} onDark={i >= FIRST_DARK_CARD} />
+                    <CardFace
+                      card={p.card}
+                      onDark={i >= FIRST_DARK_CARD}
+                      original={p.chartImages}
+                    />
                   </button>
                 </div>
               </li>
@@ -132,24 +160,29 @@ export default function ProjectGallery({
       >
         {open !== null && project && (
           <div
-            className="animate-popup-in relative mx-auto flex w-full max-w-[1191px]"
-            style={{
-              backgroundColor: FRAME_COLORS[open % FRAME_COLORS.length],
-              // 32 / 37 / 44 / 37 design px on a 1191px-wide popup
-              padding: "2.69% 3.11% 3.69%",
-            }}
+            className="animate-popup-in relative mx-auto flex w-full max-w-[1191px] bg-[#442920] p-(--f) [--f:clamp(16px,3.2vw,40px)]"
           >
-            <div className="min-w-0 flex-1 bg-mist">
+            {PLANKS.map((p) => (
+              <span
+                key={p.side}
+                aria-hidden
+                className={`absolute ${p.className}`}
+                style={{ clipPath: p.clipPath }}
+              >
+                <span className="absolute inset-0" style={{ background: p.grain }} />
+              </span>
+            ))}
+            <div className="relative min-w-0 flex-1 bg-mist">
               <ProjectDetails project={project} />
+              <button
+                type="button"
+                aria-label="Close"
+                onClick={() => close()}
+                className="absolute top-2 right-2 md:top-4 md:right-5 flex size-10 cursor-pointer items-center justify-center rounded-full text-[28px] leading-none text-black/70 transition-colors hover:bg-black/10"
+              >
+                <span aria-hidden>×</span>
+              </button>
             </div>
-            <button
-              type="button"
-              aria-label="Close"
-              onClick={() => close()}
-              className="absolute top-5 right-5 md:top-12 md:right-14 flex size-10 cursor-pointer items-center justify-center rounded-full text-[28px] leading-none text-black/70 transition-colors hover:bg-black/10"
-            >
-              <span aria-hidden>×</span>
-            </button>
           </div>
         )}
       </dialog>
@@ -175,7 +208,15 @@ const cardPosition = (n: number) =>
   }) as React.CSSProperties;
 
 /** Cover image with the question it answers and how underneath. */
-function CardFace({ card, onDark }: { card: ProjectCard; onDark: boolean }) {
+function CardFace({
+  card,
+  onDark,
+  original,
+}: {
+  card: ProjectCard;
+  onDark: boolean;
+  original?: boolean;
+}) {
   return (
     <>
       <span className="relative block aspect-[700/469] overflow-hidden bg-white">
@@ -184,6 +225,7 @@ function CardFace({ card, onDark }: { card: ProjectCard; onDark: boolean }) {
           alt={card.alt}
           fill
           sizes="(min-width: 1024px) 560px, 100vw"
+          unoptimized={original}
           className={`object-cover ${card.position ?? ""}`}
         />
       </span>
@@ -201,21 +243,16 @@ function CardFace({ card, onDark }: { card: ProjectCard; onDark: boolean }) {
   );
 }
 
-/** Title and award line at the top of every popup. */
+/** Title and the line under it, at the top of every popup. */
 function DetailsHeading({ project: p }: { project: GalleryProject }) {
   return (
     <>
-      <h2 className="pr-10 text-balance font-display text-[clamp(32px,5vw,64px)] leading-none text-forest">
+      <h2 className="pr-10 text-balance font-display text-[clamp(32px,5vw,64px)] leading-none text-black">
         {p.title}
       </h2>
-      {p.award && (
-        <p className="mt-2 font-hand text-[clamp(26px,3vw,36px)] leading-none text-black">
-          {p.award.label ?? `${p.award.title} — ${p.award.event}`}
-        </p>
-      )}
-      {p.inProgress && (
-        <p className="mt-2 font-hand text-[clamp(26px,3vw,36px)] leading-none text-black">
-          in progress
+      {p.tagline && (
+        <p className="mt-3 font-sans text-[clamp(18px,2vw,24px)] leading-snug text-black">
+          {p.tagline}
         </p>
       )}
     </>
@@ -253,12 +290,13 @@ function DemoVideo({
             alt={p.alt}
             fill
             sizes="(min-width: 1191px) 1005px, 90vw"
+            unoptimized={p.chartImages}
             className={`${
               p.fit === "contain" ? "object-contain" : "object-cover object-top"
             } ${p.video ? "opacity-40" : ""}`}
           />
           {p.video && (
-            <p className="absolute inset-0 flex items-center justify-center font-hand text-[clamp(28px,5vw,56px)] text-white">
+            <p className="absolute inset-0 flex items-center justify-center font-display text-[clamp(20px,3vw,36px)] text-white">
               demo video coming soon!
             </p>
           )}
@@ -287,33 +325,123 @@ function ProjectLinks({ links }: { links: Project["links"] }) {
   );
 }
 
-/** Row of logo tiles for the tools a project used. */
+/** Row of logo tiles for the tools a project used; hovering one names it. */
 function TechIcons({ tech, label }: { tech: Project["tech"]; label: string }) {
+  // Logos first, then the tools that only have a name.
+  const ordered = [...tech.filter((t) => t.icon), ...tech.filter((t) => !t.icon)];
   return (
     <ul aria-label={label} className="flex flex-wrap gap-2.5">
-      {tech.map((t) => (
+      {ordered.map((t) => (
         <li
           key={t.name}
-          title={t.name}
-          className={`flex h-11 items-center justify-center bg-white shadow-[0_1px_2px_rgba(0,0,0,0.08),0_3px_8px_rgba(0,0,0,0.08)] ring-1 ring-black/5 ${
+          className={`group relative flex h-11 items-center justify-center bg-white shadow-[0_1px_2px_rgba(0,0,0,0.08),0_3px_8px_rgba(0,0,0,0.08)] ring-1 ring-black/5 ${
             t.icon ? "w-11" : "px-3 text-[15px]"
           }`}
         >
           {t.icon ? (
-            <Image
-              src={t.icon}
-              alt={t.name}
-              width={26}
-              height={26}
-              className="size-[26px] object-contain"
-              unoptimized
-            />
+            <>
+              <Image
+                src={t.icon}
+                alt={t.name}
+                width={26}
+                height={26}
+                className="size-[26px] object-contain"
+                unoptimized
+              />
+              <span
+                aria-hidden
+                className="pointer-events-none absolute top-full left-1/2 z-10 mt-1 -translate-x-1/2 bg-mist px-1 font-sans text-[13px] leading-tight whitespace-nowrap text-black opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+              >
+                {t.name}
+              </span>
+            </>
           ) : (
             t.name
           )}
         </li>
       ))}
     </ul>
+  );
+}
+
+/** Panel at the top of every popup: role, type, year and award, tools and links. */
+function AtAGlance({ project: p }: { project: GalleryProject }) {
+  return (
+    <div className="mt-6 bg-white/60 p-5 ring-1 ring-black/5 md:mt-8 md:p-6">
+      {p.facts && (
+        <dl
+          className={`mb-5 grid gap-x-8 gap-y-3 border-b border-black/10 pb-5 text-[15px] leading-snug ${
+            p.facts.length > 3 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3"
+          }`}
+        >
+          {p.facts.map((row) => (
+            <div key={row.label}>
+              <dt className="font-mono text-[13px] text-black/70 lowercase">
+                {row.label}
+              </dt>
+              <dd className="mt-0.5">{row.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <TechIcons tech={p.tech} label="Tools" />
+        <ProjectLinks links={p.links} />
+      </div>
+    </div>
+  );
+}
+
+/** The project's extra images: two per row, stacked on small screens. */
+function Figures({
+  project: p,
+  figures,
+}: {
+  project: GalleryProject;
+  figures: NonNullable<Project["figures"]>;
+}) {
+  const ratio = (f: (typeof figures)[number]) => f.width / f.height;
+  const rows = figures.flatMap((_, i) =>
+    i % 2 === 0 ? [figures.slice(i, i + 2)] : [],
+  );
+  return (
+    <div className="mt-8 space-y-5 md:mt-10">
+      {rows.map((row) => (
+        <div
+          key={row[0].src}
+          className="flex flex-col gap-5 md:flex-row md:items-start"
+        >
+          {row.map((fig) => (
+            <div
+              key={fig.src}
+              // Sharing the row in proportion to each image's shape makes the
+              // pair the same height; otherwise they share it equally.
+              style={
+                {
+                  "--grow": p.matchFigureHeights ? ratio(fig) : 1,
+                } as React.CSSProperties
+              }
+              className="md:min-w-0 md:flex-[var(--grow)_1_0%]"
+            >
+              <Image
+                src={fig.src}
+                alt={fig.alt}
+                width={fig.width}
+                height={fig.height}
+                sizes="(min-width: 1191px) 560px, (min-width: 768px) 48vw, 90vw"
+                unoptimized={p.chartImages}
+                // Charts all get the first one's shape, so the grid lines up;
+                // any spare room is white, like their own background.
+                style={
+                  p.chartImages ? { aspectRatio: ratio(figures[0]) } : undefined
+                }
+                className="h-auto w-full bg-white object-contain object-left-top"
+              />
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -324,34 +452,31 @@ function ProjectDetails({ project: p }: { project: GalleryProject }) {
     <article className="px-5 pt-14 pb-8 text-black md:px-14 md:pt-12 md:pb-14">
       <DetailsHeading project={p} />
 
-      <DemoVideo project={p} className="mt-6 md:mt-8" />
+      <AtAGlance project={p} />
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-4 md:mt-8">
-        <TechIcons tech={p.tech} label="Built with" />
-        <ProjectLinks links={p.links} />
-      </div>
+      <DemoVideo project={p} className="mt-6 md:mt-8" />
 
       <div className="mt-6 max-w-[75ch] space-y-4 text-[17px] leading-relaxed md:mt-8">
         {p.description.map((para) => (
           <p key={para}>{para}</p>
         ))}
+        {p.stack && (
+          <>
+            <h3 className="pt-2 font-display text-[20px] leading-tight text-forest">
+              Technical stack
+            </h3>
+            <ul className="list-disc space-y-1 pl-5">
+              {p.stack.map((t) => (
+                <li key={t.name}>
+                  <strong className="font-semibold">{t.name}:</strong> {t.use}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </div>
 
-      {p.figures && (
-        <div className="mt-8 grid items-start gap-5 md:mt-10 md:grid-cols-2">
-          {p.figures.map((fig) => (
-            <Image
-              key={fig.src}
-              src={fig.src}
-              alt={fig.alt}
-              width={fig.width}
-              height={fig.height}
-              sizes="(min-width: 1191px) 492px, (min-width: 768px) 42vw, 90vw"
-              className="h-auto w-full bg-white"
-            />
-          ))}
-        </div>
-      )}
+      {p.figures && <Figures project={p} figures={p.figures} />}
     </article>
   );
 }
@@ -370,7 +495,7 @@ function SectionHeading({ id, children }: { id: string; children: string }) {
 
 /**
  * Popup for a deck-led case study: a short write-up, the slides stacked one
- * per row, behind-the-scenes notes, then the demo video.
+ * per row, then the demo video.
  */
 function CaseStudyDetails({
   project: p,
@@ -384,28 +509,7 @@ function CaseStudyDetails({
     <article className="px-5 pt-14 pb-8 text-black md:px-14 md:pt-12 md:pb-14">
       <DetailsHeading project={p} />
 
-      {/* 1. Write-up */}
-      <section aria-labelledby={id("glance")} className="mt-6 md:mt-8">
-        <h3 id={id("glance")} className="sr-only">
-          At a glance
-        </h3>
-        <div className="bg-white/60 p-5 ring-1 ring-black/5 md:p-6">
-          <dl className="grid gap-x-8 gap-y-3 text-[15px] leading-snug sm:grid-cols-2 lg:grid-cols-3">
-            {cs.glance.map((row) => (
-              <div key={row.label}>
-                <dt className="font-mono text-[13px] text-black/70 lowercase">
-                  {row.label}
-                </dt>
-                <dd className="mt-0.5">{row.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-black/10 pt-5">
-            <TechIcons tech={p.tech} label="Designed with" />
-            <ProjectLinks links={p.links} />
-          </div>
-        </div>
-      </section>
+      <AtAGlance project={p} />
 
       <section
         aria-labelledby={id("contribution")}
@@ -415,7 +519,7 @@ function CaseStudyDetails({
         <p className="mt-2">{cs.contribution}</p>
       </section>
 
-      {/* 2. The deck */}
+      {/* The deck */}
       <section aria-labelledby={id("deck")} className="mt-10 md:mt-14">
         <SectionHeading id={id("deck")}>The case study deck</SectionHeading>
         <ol className="mt-4 space-y-4 md:space-y-6">
@@ -444,15 +548,7 @@ function CaseStudyDetails({
         </p>
       </section>
 
-      <section
-        aria-labelledby={id("behind")}
-        className="mt-10 max-w-[75ch] text-[17px] leading-relaxed md:mt-14"
-      >
-        <SectionHeading id={id("behind")}>Behind the scenes</SectionHeading>
-        <p className="mt-2">{cs.behindTheScenes}</p>
-      </section>
-
-      {/* 3. Demo video */}
+      {/* Demo video */}
       <section aria-labelledby={id("demo")} className="mt-10 md:mt-14">
         <SectionHeading id={id("demo")}>Demo video</SectionHeading>
         <figure className="mt-4">

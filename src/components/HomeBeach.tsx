@@ -12,7 +12,7 @@ const DEMO = [
     label: "solution",
     text: "Build personalized boxes with a simple website as a clean slate for memories and a 3D unboxing experience to immerse you.",
   },
-  { label: "result", text: "Third Place at the UW designathon." },
+  { label: "result", text: "Third Place at the rekindle designathon." },
 ];
 
 const LINK = "underline decoration-2 underline-offset-4 hover:decoration-4";
@@ -58,10 +58,10 @@ export default function HomeBeach() {
           </p>
           <div className="mt-10 lg:mt-[calc(72*var(--u))] lg:ml-[calc(604*var(--u))]">
             <p className="text-[18px] leading-relaxed lg:text-[length:max(calc(24*var(--u)),16px)]">
-              So far that’s meant customer experience optimization for Herb
-              Immortal,{" "}
+              So far that’s meant optimizing customer experience for Herb
+              Immortal, building{" "}
               <Link href="/projects#homebuddy" className={LINK}>
-                a voice companion helping seniors age at home
+                a voice companion that helps seniors age at home
               </Link>
               , and finding out{" "}
               <Link href="/projects#pwhl-vs-nhl" className={LINK}>
@@ -70,7 +70,7 @@ export default function HomeBeach() {
               .
             </p>
             <p className="mt-6 font-hand text-[32px] leading-[1.05] lg:mt-[calc(32*var(--u))] lg:text-[length:calc(46*var(--u))]">
-              Currently I’m figuring out how to recommend the best movies and TV
+              Currently, I’m figuring out how to recommend the best movies and TV
               shows for you!
             </p>
           </div>

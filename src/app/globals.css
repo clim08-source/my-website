@@ -4,7 +4,7 @@
   --color-mist: #dcdfda;
   --color-navy: #133a51;
   --color-forest: #283e32;
-  --color-rose: #c6aaa3;
+  --color-rose: #b98a86;
   --color-sand: #e6d8bd;
   --color-ink: #1e1e1e;
   --color-logo: #ffd16a;
@@ -36,8 +36,14 @@
 }
 
 @media (width >= 64rem) {
-  .hero-canvas {
+  /* The top bar uses the same scale on every page, so it never changes size
+     or place between them. */
+  .hero-canvas,
+  .site-nav {
     --u: min(100cqw / 1512, max((100svh - 64px) / 982, 62cqw / 1512));
+  }
+
+  .hero-canvas {
     --m: var(--u);
     --mx: calc(100cqw / 1512);
   }

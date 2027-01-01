@@ -241,7 +241,7 @@ export default function GuitarHero() {
           fontSize: `max(${u(19)}, 10px)`,
         }}
       >
-        <p>Systems Design Engineering @ UWaterloo</p>
+        <p>Systems Design Engineering @ uWaterloo</p>
         <p>Seeking Summer 2027 Co-ops!</p>
       </div>
 
