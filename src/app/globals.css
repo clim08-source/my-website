@@ -12,6 +12,9 @@
   --color-logo-deep: #e3a224;
   /* Cards and outline buttons: the page's mist, a few steps lighter. */
   --color-paper: #f4f5f2;
+  /* Normal reading text, the same on every page. */
+  --text-body: clamp(17px, 1.2vw, 20px);
+  --shadow-tile: 0 1px 2px rgb(0 0 0 / 0.08), 0 3px 8px rgb(0 0 0 / 0.08);
   --shadow-card: 0 1px 2px rgb(19 58 81 / 0.12), 0 14px 32px -6px rgb(19 58 81 / 0.24);
   --shadow-button: 0 4px 10px -2px rgb(19 58 81 / 0.28);
   --font-sans: var(--font-archivo);
@@ -36,9 +39,11 @@
 }
 
 @media (width >= 64rem) {
-  /* The top bar uses the same scale on every page, so it never changes size
-     or place between them. */
+  /* The top bar and footer use the same scale on every page, so they never
+     change size or place between them. The home sections under the hero share
+     it too, so their left edges line up with the hero's. */
   .hero-canvas,
+  .home-canvas,
   .site-nav {
     --u: min(100cqw / 1512, max((100svh - 64px) / 982, 62cqw / 1512));
   }

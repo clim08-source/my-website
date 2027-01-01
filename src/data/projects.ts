@@ -8,6 +8,9 @@ export type ProjectCard = {
   alt: string;
   /** Tailwind object-position class, when the centre crop isn't right. */
   position?: string;
+  /** Tailwind classes for fitting the image in the near-square polaroid, when
+   *  a centre crop would cut off something that matters. */
+  polaroidFit?: string;
 };
 
 export type Project = {
@@ -70,7 +73,7 @@ export const PROJECTS: Project[] = [
     slug: "homebuddy",
     card: {
       question: "how can we help seniors age at home?",
-      method: "homeBuddy - hackathon win",
+      method: "hackathon win",
       image: "/home/project-homebuddy.png",
       alt: "HomeBuddy voice assistant greeting a patient",
     },
@@ -135,6 +138,7 @@ export const PROJECTS: Project[] = [
       question: "how can you find your way by touch alone?",
       method: "published research paper",
       image: "/projects/covers/haptic-navigation.png",
+      polaroidFit: "object-contain object-bottom bg-[#171717]",
       alt: "Labelled drawing of the device: a motor in a wristband on each wrist, wired to a microcontroller and batteries on the upper arm, which connects to a phone app",
     },
     title: "Haptic Navigation Prototype",
@@ -207,6 +211,7 @@ export const PROJECTS: Project[] = [
       question: "how do the pwhl and nhl differ?",
       method: "comparisons and shot maps in R",
       image: "/home/project-pwhl.png",
+      polaroidFit: "object-contain scale-[1.2]",
       alt: "Hex-bin maps of where shots are taken from in the NHL and PWHL, both clustered in front of the net",
     },
     title: "PWHL vs NHL",
@@ -268,6 +273,7 @@ export const PROJECTS: Project[] = [
       question: "how can you relive memories?",
       method: "rekindle designathon winner",
       image: "/projects/covers/boxtalgia.png",
+      polaroidFit: "object-contain",
       alt: "Boxtalgia home page: “Nostalgia in a box” drawn on the side of a box",
     },
     title: "Boxtalgia",
@@ -360,6 +366,7 @@ export const PROJECTS: Project[] = [
       question: "how can we stay up to date with uw?",
       method: "full-stack web app",
       image: "/projects/covers/uw-hiring-radar.png",
+      polaroidFit: "object-cover object-left-top",
       alt: "UW Hiring Radar showing a live feed of open club and design team applications",
       position: "object-top",
     },
@@ -406,6 +413,7 @@ export const PROJECTS: Project[] = [
       question: "how does home court advantage differ between teams?",
       method: "statistical analysis in R",
       image: "/projects/covers/wnba.png",
+      polaroidFit: "object-contain",
       alt: "Chart comparing home court advantage for WNBA and NBA teams that share an arena",
     },
     title: "W/NBA Home Court Advantages",
@@ -430,30 +438,6 @@ export const PROJECTS: Project[] = [
         label: "GitHub",
         href: "https://github.com/clim08-source/w-nba-home-court-advantage",
       },
-    ],
-  },
-  {
-    slug: "my-website",
-    title: "This Website",
-    summary:
-      "My portfolio, with a playable hand-drawn guitar for a menu. You’re looking at it.",
-    description: [
-      "The site you’re on right now. I wanted a portfolio that felt like me, so the home page is a hand-drawn guitar you can actually play: each string plays its own note and takes you to a different page.",
-      "I designed it in Figma first, with my own illustrations and a font made from my handwriting, then built it to scale with the screen so the drawings stay lined up at any size. The string sounds are generated in the browser instead of played from recordings.",
-      "Built with Next.js, React, TypeScript and Tailwind CSS, designed in Figma, and written with help from Claude Code.",
-    ],
-    image: "/projects/my-website.png",
-    alt: "Home page of this website, with a hand-drawn guitar under the name Caitlin",
-    tech: [
-      { name: "Next.js", icon: "/home/nextjs.svg" },
-      { name: "React", icon: "/home/react.svg" },
-      { name: "TypeScript", icon: "/home/typescript.svg" },
-      { name: "Tailwind CSS", icon: "/home/tailwindcss.svg" },
-      { name: "Figma", icon: "/home/figma.svg" },
-      { name: "Claude Code", icon: "/home/claude.svg" },
-    ],
-    links: [
-      { label: "GitHub", href: "https://github.com/clim08-source/my-website" },
     ],
   },
 ];

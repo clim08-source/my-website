@@ -12,8 +12,8 @@ export const viewport: Viewport = { themeColor: "#133a51" };
 
 /** Logos floating on the water. Slots are in design px, used from lg up. */
 const TOOLS = [
-  { name: "Tailwind CSS", icon: "/home/tailwindcss.svg", x: 93, y: 2994, size: 176 },
-  { name: "React", icon: "/home/react.svg", x: 663, y: 3016, size: 176, inset: "12.5% 2.19% 0.16% 0" },
+  { name: "Tailwind CSS", icon: "/home/tailwindcss.svg", x: 93, y: 3150, size: 176 },
+  { name: "React", icon: "/home/react.svg", x: 790, y: 3040, size: 176, inset: "12.5% 2.19% 0.16% 0" },
   { name: "Figma", icon: "/home/figma.svg", x: 549, y: 3357, size: 176 },
   { name: "R", icon: "/home/r.svg", x: 36, y: 3462, size: 229 },
   { name: "Next.js", icon: "/home/nextjs.svg", x: 505, y: 3742, size: 176 },
