@@ -27,10 +27,10 @@ export default function SiteFooter({
   iconClassName?: string;
 }) {
   return (
-    <footer className={className}>
-      <div className="relative mx-auto flex w-full max-w-[1440px] flex-col items-center justify-between px-4 py-3 md:h-[72px] md:flex-row md:py-0 md:pr-16 md:pl-[54px]">
-        <div className="absolute inset-x-4 top-0 h-px bg-current opacity-25 md:inset-x-16" />
-        <ul className="flex gap-[10px]">
+    <footer className={`site-nav @container ${className}`}>
+      <div className="relative flex flex-col items-center justify-between px-4 py-3 md:h-[72px] md:flex-row md:py-0 lg:px-[calc(47*var(--u))]">
+        <div className="absolute inset-x-4 top-0 h-px bg-current opacity-25 lg:inset-x-[calc(47*var(--u))]" />
+        <ul className="flex gap-2 md:-ml-[10px]">
           {SOCIALS.map((s) => (
             <li key={s.label}>
               <a

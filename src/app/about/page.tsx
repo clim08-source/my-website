@@ -57,9 +57,9 @@ export default function Page() {
 
         <section
           aria-labelledby="intro"
-          className="mx-auto px-4 pt-8 pb-14 lg:w-[calc(1512*var(--u))] lg:px-[calc(42*var(--u))] lg:pt-[calc(56*var(--u))] lg:pb-[calc(110*var(--u))]"
+          className="mx-auto px-4 pt-8 pb-14 lg:w-[calc(1512*var(--u))] lg:px-[calc(42*var(--u))] lg:pt-[calc(56*var(--u))] lg:pb-[calc(112*var(--u))]"
         >
-          <div className="flex items-center justify-between gap-4 lg:px-[calc(28*var(--u))]">
+          <div className="flex items-center justify-between gap-4">
             <h2
               id="intro"
               className="font-hand text-[clamp(34px,10cqw,56px)] leading-none lg:text-[length:calc(64*var(--u))]"
@@ -78,7 +78,7 @@ export default function Page() {
               id="resume-note"
               popover="auto"
               role="status"
-              className="animate-popup-in fixed inset-auto top-24 right-4 m-0 border border-ink bg-white text-black shadow-[0_3px_8px_rgba(0,0,0,0.15)] lg:right-10"
+              className="animate-popup-in fixed inset-auto top-24 right-4 m-0 border border-ink bg-white text-black shadow-button lg:right-10"
             >
               <a
                 href={`mailto:${EMAIL}?subject=Resume`}
@@ -89,7 +89,7 @@ export default function Page() {
             </div>
           </div>
 
-          <div className="mt-6 grid gap-6 lg:mt-[calc(50*var(--u))] lg:grid-cols-[calc(687*var(--u))_1fr] lg:gap-[calc(32*var(--u))]">
+          <div className="mt-6 grid gap-6 lg:mt-[calc(48*var(--u))] lg:grid-cols-[calc(687*var(--u))_1fr] lg:gap-[calc(32*var(--u))]">
             {/* Side by side, the photo is cropped to the height of the text,
                 whose first and last lines are trimmed to the letters. */}
             <div className="relative">
@@ -103,7 +103,7 @@ export default function Page() {
                 className="h-auto w-full lg:absolute lg:inset-0 lg:h-full lg:object-cover"
               />
             </div>
-            <div className="space-y-4 text-[17px] leading-normal lg:text-[length:max(calc(24*var(--u)),16px)] lg:leading-[1.3] lg:[text-box:trim-both_cap_alphabetic]">
+            <div className="space-y-4 text-body leading-normal lg:leading-[1.3] lg:[text-box:trim-both_cap_alphabetic]">
               <p>
                 Whether it’s how people interact with each other or digital
                 technologies, my curiosity in understanding human behaviour to

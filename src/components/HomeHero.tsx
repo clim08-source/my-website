@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useState, type CSSProperties, type ReactNode } from "react";
 import HomeFigures from "@/components/HomeFigures";
+import Polaroid from "@/components/Polaroid";
 import SiteNav from "@/components/SiteNav";
 import { BUTTON, FILLED_ACCENT, OUTLINE } from "@/components/button";
 import { PROJECTS } from "@/data/projects";
@@ -54,9 +54,14 @@ const LOVES: Love[] = [
   },
 ];
 
-const FEATURED = LOVES.map(
-  (l) => PROJECTS.find((p) => p.slug === l.slug)!.card!,
-);
+const FEATURED = LOVES.map((l) => PROJECTS.find((p) => p.slug === l.slug)!);
+
+/** Places in the pile of polaroids: on top, then peeking out to each side. */
+const PILE = [
+  "z-20 -rotate-2",
+  "z-10 translate-x-[9%] rotate-6 scale-95 lg:translate-x-[27%]",
+  "z-0 -translate-x-[9%] -rotate-[8deg] scale-95 lg:-translate-x-[27%]",
+];
 
 /**
  * The home page: a 1512×982 canvas from the design, sized by --u (see
@@ -67,7 +72,6 @@ const FEATURED = LOVES.map(
 export default function HomeHero({ children }: { children?: ReactNode }) {
   const [selected, setSelected] = useState(0);
   const love = LOVES[selected];
-  const card = FEATURED[selected];
 
   return (
     <div
@@ -140,31 +144,20 @@ export default function HomeHero({ children }: { children?: ReactNode }) {
           <Link
             data-solid
             href={`/projects#${love.slug}`}
-            className="group mt-8 block lg:absolute lg:top-[calc(450*var(--u))] lg:left-[calc(722*var(--u))] lg:mt-0 lg:w-[calc(700*var(--u))]"
+            className="group mt-10 grid justify-items-center lg:absolute lg:top-[calc(395*var(--u))] lg:left-[calc(722*var(--u))] lg:mt-0 lg:w-[calc(700*var(--u))]"
           >
-            {/* All three stay mounted so switching never waits on a download. */}
-            <span className="relative block aspect-[700/469] overflow-hidden bg-white">
-              {FEATURED.map((c, i) => (
-                <Image
-                  key={c.image}
-                  src={c.image}
-                  alt={i === selected ? c.alt : ""}
-                  aria-hidden={i !== selected}
-                  fill
-                  loading="eager"
-                  sizes="(min-width: 1024px) 47vw, 100vw"
-                  className={`object-cover transition-opacity duration-300 ${c.position ?? ""} ${
-                    i === selected ? "opacity-100" : "opacity-0"
-                  }`}
-                />
-              ))}
-            </span>
-            <span className="mt-2 flex items-start justify-between gap-4 text-[14px] leading-normal lg:mt-[calc(13*var(--u))] lg:text-[length:max(calc(16*var(--u)),12px)]">
-              <span className="font-display decoration-2 underline-offset-4 group-hover:underline">
-                {card.question}
+            {/* All three stay mounted, so picking a word only reshuffles them. */}
+            {FEATURED.map((p, i) => (
+              <span
+                key={p.slug}
+                aria-hidden={i !== selected}
+                className={`@container col-start-1 row-start-1 block w-[84%] transition-transform duration-300 lg:w-[calc(460*var(--u))] ${
+                  PILE[(i - selected + PILE.length) % PILE.length]
+                }`}
+              >
+                <Polaroid project={p} card={p.card!} eager />
               </span>
-              <span className="text-right">{card.method}</span>
-            </span>
+            ))}
           </Link>
         </div>
         <HomeFigures />

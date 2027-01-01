@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useSyncExternalStore } from "react";
-import type { Project, ProjectCard } from "@/data/projects";
+import Polaroid from "@/components/Polaroid";
+import type { Project } from "@/data/projects";
 
 type CaseStudy = NonNullable<Project["caseStudy"]>;
 
@@ -10,8 +11,8 @@ type CaseStudy = NonNullable<Project["caseStudy"]>;
 export type GalleryProject = Project & { hasVideo: boolean };
 
 /**
- * The popup's chestnut frame: four flat planks, mitred at the corners, each a
- * slightly different brown. --f is the plank width.
+ * Dark wood frame around the popup: four flat planks, mitred at
+ * the corners, each a slightly different brown. --f is the plank width.
  */
 const PLANKS = [
   {
@@ -39,6 +40,20 @@ const PLANKS = [
     grain: "url(/art/wood-grain-upright.svg) 0 0 / 100% auto repeat-y",
   },
 ];
+
+/** Fills the padding (--f) of the positioned box it is put in. */
+function WoodFrame() {
+  return PLANKS.map((p) => (
+    <span
+      key={p.side}
+      aria-hidden
+      className={`absolute ${p.className}`}
+      style={{ clipPath: p.clipPath }}
+    >
+      <span className="absolute inset-0" style={{ background: p.grain }} />
+    </span>
+  ));
+}
 
 /**
  * Which popup is open lives in the URL hash (/projects#homebuddy), so other
@@ -133,13 +148,9 @@ export default function ProjectGallery({
                     aria-label={`Open ${p.title}: ${p.card.question}`}
                     aria-haspopup="dialog"
                     onClick={() => setHash(p.slug)}
-                    className="group block w-full cursor-pointer text-left transition-transform duration-200 hover:-translate-y-1"
+                    className="group @container block w-full cursor-pointer text-left transition-transform duration-200 hover:-translate-y-1"
                   >
-                    <CardFace
-                      card={p.card}
-                      onDark={i >= FIRST_DARK_CARD}
-                      original={p.chartImages}
-                    />
+                    <Polaroid project={p} card={p.card} />
                   </button>
                 </div>
               </li>
@@ -162,16 +173,7 @@ export default function ProjectGallery({
           <div
             className="animate-popup-in relative mx-auto flex w-full max-w-[1191px] bg-[#442920] p-(--f) [--f:clamp(16px,3.2vw,40px)]"
           >
-            {PLANKS.map((p) => (
-              <span
-                key={p.side}
-                aria-hidden
-                className={`absolute ${p.className}`}
-                style={{ clipPath: p.clipPath }}
-              >
-                <span className="absolute inset-0" style={{ background: p.grain }} />
-              </span>
-            ))}
+            <WoodFrame />
             <div className="relative min-w-0 flex-1 bg-mist">
               <ProjectDetails project={project} />
               <button
@@ -191,57 +193,18 @@ export default function ProjectGallery({
 }
 
 const CARD_CLASS =
-  "lg:absolute lg:top-[calc(var(--y)*var(--u))] lg:left-[calc(var(--x)*var(--u))] lg:w-[calc(700*var(--u))]";
-
-/** From this card down, captions sit on the dark part of the background. */
-const FIRST_DARK_CARD = 2;
+  "lg:absolute lg:top-[calc(var(--y)*var(--u))] lg:left-[calc(var(--x)*var(--u))] lg:w-[calc(580*var(--u))]";
 
 /**
  * Slot for the nth card, in design px: right, left, right… with each card the
- * same step below the last. The 700-wide cards leave equal thirds of the
+ * same step below the last. The 580-wide cards leave equal thirds of the
  * 1512 canvas as the outer margins and the gap between columns.
  */
 const cardPosition = (n: number) =>
   ({
-    "--x": n % 2 === 0 ? 774.67 : 37.33,
+    "--x": n % 2 === 0 ? 814.67 : 117.33,
     "--y": 361 + n * 403,
   }) as React.CSSProperties;
-
-/** Cover image with the question it answers and how underneath. */
-function CardFace({
-  card,
-  onDark,
-  original,
-}: {
-  card: ProjectCard;
-  onDark: boolean;
-  original?: boolean;
-}) {
-  return (
-    <>
-      <span className="relative block aspect-[700/469] overflow-hidden bg-white">
-        <Image
-          src={card.image}
-          alt={card.alt}
-          fill
-          sizes="(min-width: 1024px) 560px, 100vw"
-          unoptimized={original}
-          className={`object-cover ${card.position ?? ""}`}
-        />
-      </span>
-      <span
-        className={`mt-2 flex items-start justify-between gap-4 text-[14px] leading-normal lg:text-[15px] ${
-          onDark ? "text-mist" : "text-black"
-        }`}
-      >
-        <span className="font-display decoration-2 underline-offset-4 group-hover:underline">
-          {card.question}
-        </span>
-        <span className="text-right">{card.method}</span>
-      </span>
-    </>
-  );
-}
 
 /** Title and the line under it, at the top of every popup. */
 function DetailsHeading({ project: p }: { project: GalleryProject }) {
@@ -315,7 +278,7 @@ function ProjectLinks({ links }: { links: Project["links"] }) {
             href={l.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[18px] leading-normal text-forest underline decoration-2 underline-offset-4 hover:opacity-70"
+            className="text-body leading-normal text-forest underline decoration-2 underline-offset-4 hover:opacity-70"
           >
             {l.label} →
           </a>
@@ -330,11 +293,11 @@ function TechIcons({ tech, label }: { tech: Project["tech"]; label: string }) {
   // Logos first, then the tools that only have a name.
   const ordered = [...tech.filter((t) => t.icon), ...tech.filter((t) => !t.icon)];
   return (
-    <ul aria-label={label} className="flex flex-wrap gap-2.5">
+    <ul aria-label={label} className="flex flex-wrap gap-2">
       {ordered.map((t) => (
         <li
           key={t.name}
-          className={`group relative flex h-11 items-center justify-center bg-white shadow-[0_1px_2px_rgba(0,0,0,0.08),0_3px_8px_rgba(0,0,0,0.08)] ring-1 ring-black/5 ${
+          className={`group relative flex h-11 items-center justify-center bg-white shadow-tile ring-1 ring-black/5 ${
             t.icon ? "w-11" : "px-3 text-[15px]"
           }`}
         >
@@ -367,7 +330,7 @@ function TechIcons({ tech, label }: { tech: Project["tech"]; label: string }) {
 /** Panel at the top of every popup: role, type, year and award, tools and links. */
 function AtAGlance({ project: p }: { project: GalleryProject }) {
   return (
-    <div className="mt-6 bg-white/60 p-5 ring-1 ring-black/5 md:mt-8 md:p-6">
+    <div className="mt-6 bg-paper p-5 ring-1 ring-black/5 md:mt-8 md:p-6">
       {p.facts && (
         <dl
           className={`mb-5 grid gap-x-8 gap-y-3 border-b border-black/10 pb-5 text-[15px] leading-snug ${
@@ -456,13 +419,13 @@ function ProjectDetails({ project: p }: { project: GalleryProject }) {
 
       <DemoVideo project={p} className="mt-6 md:mt-8" />
 
-      <div className="mt-6 max-w-[75ch] space-y-4 text-[17px] leading-relaxed md:mt-8">
+      <div className="mt-6 max-w-[75ch] space-y-4 text-body leading-relaxed md:mt-8">
         {p.description.map((para) => (
           <p key={para}>{para}</p>
         ))}
         {p.stack && (
           <>
-            <h3 className="pt-2 font-display text-[20px] leading-tight text-forest">
+            <h3 className="pt-2 font-display text-[20px] leading-tight text-black">
               Technical stack
             </h3>
             <ul className="list-disc space-y-1 pl-5">
@@ -486,7 +449,7 @@ function SectionHeading({ id, children }: { id: string; children: string }) {
   return (
     <h3
       id={id}
-      className="font-display text-[clamp(24px,3vw,36px)] leading-tight text-forest"
+      className="font-display text-[clamp(24px,3vw,36px)] leading-tight text-black"
     >
       {children}
     </h3>
@@ -513,7 +476,7 @@ function CaseStudyDetails({
 
       <section
         aria-labelledby={id("contribution")}
-        className="mt-8 max-w-[75ch] text-[17px] leading-relaxed md:mt-10"
+        className="mt-8 max-w-[75ch] text-body leading-relaxed md:mt-10"
       >
         <SectionHeading id={id("contribution")}>My contribution</SectionHeading>
         <p className="mt-2">{cs.contribution}</p>
@@ -532,7 +495,7 @@ function CaseStudyDetails({
                 height={cs.slideHeight}
                 loading={i < 2 ? "eager" : "lazy"}
                 sizes="(min-width: 1191px) 1005px, 90vw"
-                className="h-auto w-full bg-white shadow-[0_1px_2px_rgba(0,0,0,0.08),0_3px_8px_rgba(0,0,0,0.08)]"
+                className="h-auto w-full bg-white shadow-tile"
               />
             </li>
           ))}
@@ -541,7 +504,7 @@ function CaseStudyDetails({
           <a
             href={cs.deckPdf}
             download
-            className="text-[18px] leading-normal text-forest underline decoration-2 underline-offset-4 hover:opacity-70"
+            className="text-body leading-normal text-forest underline decoration-2 underline-offset-4 hover:opacity-70"
           >
             Download the deck (PDF) →
           </a>
